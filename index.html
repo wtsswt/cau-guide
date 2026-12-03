@@ -101,15 +101,61 @@
   .now-line b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
   .now-line .sep{width:1px;height:12px;background:var(--line-2)}
 
-  .anchors{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,2.6vw,26px)}
-  .anchors a{
-    display:inline-flex;align-items:center;min-height:44px;padding:0 15px;
-    border:1px solid var(--line-2);border-radius:999px;background:#fff;
-    color:var(--ink);font-size:13.5px;white-space:nowrap;
-    transition:border-color .15s,color .15s,background .15s;
+  /* ---------- 首屏导航 ---------- */
+  .jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(20px,3vw,30px)}
+  .jt{
+    display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
+    align-content:center;align-items:center;column-gap:12px;row-gap:3px;
+    padding:14px 15px;min-height:86px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+    color:var(--ink);
+    transition:border-color .15s,box-shadow .15s,transform .15s;
   }
-  .anchors a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-1)}
-  .anchors a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .jt:hover{border-color:var(--brand);box-shadow:var(--sh-hover);transform:translateY(-2px);color:var(--ink)}
+  .jt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .jt-ico{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--brand-1);color:var(--brand)}
+  .jt-ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .jt-t{grid-column:2;grid-row:1;font-size:15.5px;font-weight:650;line-height:1.35;letter-spacing:-.01em}
+  .jt-d{grid-column:2;grid-row:2;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+  .jt-go{grid-column:3;grid-row:1 / span 2;font-size:12px;color:var(--ink-3)}
+  .jt:hover .jt-go{color:var(--brand)}
+  .jt .live{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+  .jt .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}
+  .jt .live.none::before{background:var(--ink-4)}
+
+  /* ---------- 学院小卡 ---------- */
+  .campus-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+  .col{
+    display:flex;flex-direction:column;justify-content:center;gap:1px;
+    min-height:56px;padding:9px 12px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    color:var(--ink);font-size:13.5px;line-height:1.4;
+    transition:border-color .15s,color .15s,box-shadow .15s;
+  }
+  .col:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--sh-hover)}
+  .col:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .col .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .col .u{font:11px/1.5 var(--mono);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .col:hover .u{color:var(--brand)}
+  .col.mine{border-color:var(--brand);background:var(--brand-1)}
+  .col .tag{font:600 9.5px/1 var(--mono);letter-spacing:.04em;color:#fff;background:var(--brand);padding:3px 5px;border-radius:3px}
+
+  /* ---------- 工具带 ---------- */
+  .toolband{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;
+    margin-bottom:16px;padding:13px 16px;
+    background:var(--brand-1);border:1px solid var(--brand-2);border-radius:var(--r-lg);
+  }
+  .toolband p{margin:0}
+  .tb-t{font-size:14px;font-weight:600;line-height:1.45}
+  .tb-d{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:1px!important}
+  .tb-btn{
+    display:inline-flex;align-items:center;gap:5px;flex:none;
+    min-height:44px;padding:0 16px;border-radius:var(--r);
+    background:var(--brand);color:#fff;font-size:13.5px;font-weight:500;white-space:nowrap;
+    transition:background .15s;
+  }
+  .tb-btn:hover{background:var(--brand-hover);color:#fff}
 
   /* ---------- 分区 ---------- */
   .sec{padding:clamp(26px,4vw,44px) 0}
@@ -154,6 +200,7 @@
   .lnk-d{font-size:13px;line-height:1.55;color:var(--ink-2)}
   .lnk-u{font:11.5px/1.6 var(--mono);color:var(--ink-3);margin-top:auto;padding-top:4px;word-break:break-all}
   .lnk[hidden]{display:none}
+  h3[hidden], .grid[hidden], .campus-grid[hidden], .col[hidden]{display:none!important}
 
   .search-hint{margin:10px 0 0;font-size:13px;color:var(--ink-3);min-height:20px}
   .search-hint b{color:var(--brand);font-variant-numeric:tabular-nums}
@@ -269,7 +316,28 @@
   .sign{font-size:11.5px;color:rgba(0,0,0,.45)}
 
   /* ---------- 响应式 ---------- */
+  @media (max-width:520px){
+    .jt{
+      display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+      padding:13px 13px 14px;min-height:104px;position:relative;
+    }
+    .jt-ico{width:30px;height:30px;border-radius:8px}
+    .jt-ico svg{width:16px;height:16px}
+    .jt-t{font-size:14.5px}
+    .jt-d{font-size:11.5px;line-height:1.4}
+    .jt-go{position:absolute;top:13px;right:12px;font-size:11px}
+  }
+  @media (max-width:900px){
+    .jump{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media (max-width:768px){
+    .campus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .jt{padding:12px 13px;min-height:82px;column-gap:10px}
+    .jt-ico{width:32px;height:32px;border-radius:8px}
+    .jt-ico svg{width:17px;height:17px}
+    .jt-t{font-size:14.5px}
+    .jt-d{font-size:12px}
+    .jt-go{font-size:11px}
     .top-in{height:52px}
     .brand span:last-child{display:none}
     .search{max-width:none}
@@ -315,13 +383,55 @@
         <span class="sep" aria-hidden="true"></span>
         <span id="weeknote">—</span>
       </div>
-      <nav class="anchors" aria-label="页面导航">
-        <a href="#links">常用入口</a>
-        <a href="#calendar">校历</a>
-        <a href="#course">选课教务</a>
-        <a href="#medical">就医</a>
-        <a href="#life">食堂浴室班车</a>
-        <a href="#phone">常用电话</a>
+      <nav class="jump" aria-label="快捷入口">
+        <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-food" target="_blank" rel="noopener">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.9 10.2h12.2a6.1 6.1 0 0 1-12.2 0Z"/><path d="M7.9 3.9v5.6M12.1 3.9v5.6"/></svg></span>
+          <span class="jt-t">食堂</span>
+          <span class="jt-d"><span class="live" id="foodLive">—</span></span>
+          <span class="jt-go">↗</span>
+        </a>
+        <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-bath" target="_blank" rel="noopener">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9.2 10 3.9l5.5 5.3Z"/><path d="M7 12.6v1.6M10 12.6v2.4M13 12.6v1.6"/></svg></span>
+          <span class="jt-t">浴室</span>
+          <span class="jt-d">5 处 · 最晚 23:30</span>
+          <span class="jt-go">↗</span>
+        </a>
+        <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-bus" target="_blank" rel="noopener">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="9.8" rx="2"/><path d="M3.6 9.4h12.8"/><circle cx="6.9" cy="16.1" r="1.2"/><circle cx="13.1" cy="16.1" r="1.2"/></svg></span>
+          <span class="jt-t">校车班次</span>
+          <span class="jt-d">7:10 起 · 末班 22:30</span>
+          <span class="jt-go">↗</span>
+        </a>
+        <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-class" target="_blank" rel="noopener">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="8.4" rx="1.4"/><path d="M10 12.4V16.4M7 16.4h6"/></svg></span>
+          <span class="jt-t">自习教室</span>
+          <span class="jt-d">通宵：二教 103 等 4 间</span>
+          <span class="jt-go">↗</span>
+        </a>
+        <a class="jt" href="#calendar">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="5.4" width="12.8" height="10.6" rx="1.5"/><path d="M3.6 9h12.8M7 3.6v3M13 3.6v3"/></svg></span>
+          <span class="jt-t">校历</span>
+          <span class="jt-d">四段学期 · 关键日期</span>
+          <span class="jt-go">↓</span>
+        </a>
+        <a class="jt" href="#course">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.6" y="3.6" width="10.8" height="12.8" rx="1.5"/><path d="M7.6 7.8h4.8M7.6 10.6h4.8M7.6 13.4h2.8"/></svg></span>
+          <span class="jt-t">选课与教务</span>
+          <span class="jt-d">要自己抢的只有几类课</span>
+          <span class="jt-go">↓</span>
+        </a>
+        <a class="jt" href="#medical">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M10 6.4v7.2M6.4 10h7.2"/></svg></span>
+          <span class="jt-t">就医</span>
+          <span class="jt-d">门诊急诊 · 转诊三院</span>
+          <span class="jt-go">↓</span>
+        </a>
+        <a class="jt" href="#phone">
+          <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 3.8H4.7c-.7 0-1.3.6-1.2 1.3.5 6.4 5.9 11.8 12.3 12.3.7.1 1.3-.5 1.3-1.2v-1.6l-3.8-1.4-1.9 1.9a13.2 13.2 0 0 1-5.2-5.2l1.9-1.9Z"/></svg></span>
+          <span class="jt-t">常用电话</span>
+          <span class="jt-d">急诊、保卫处、维修</span>
+          <span class="jt-go">↓</span>
+        </a>
       </nav>
     </section>
 
@@ -394,17 +504,101 @@
           <span class="lnk-d">两个校区怎么走、周边公交地铁，官方版本</span>
           <span class="lnk-u">www.cau.edu.cn/xxgk/jtdy</span>
         </a>
+        <a class="lnk" href="https://jwc.cau.edu.cn/art/2011/4/11/art_41137_763185.html" target="_blank" rel="noopener" data-q="上课节次 时间表 作息 第几节 几点上课">
+          <span class="lnk-t">上课节次时间表</span>
+          <span class="lnk-d">第 1—12 节各是几点到几点，排课表和空教室都按它算</span>
+          <span class="lnk-u">jwc.cau.edu.cn · 查询服务</span>
+        </a>
       </div>
 
-      <h3>工学院</h3>
-      <div class="grid" id="grid-college">
-        <a class="lnk" href="https://coe.cau.edu.cn" target="_blank" rel="noopener" data-q="工学院 coe 首页">
-          <span class="lnk-t"><span class="pin">工学院</span></span>
-          <span class="lnk-d">学院首页，本科教学、学生工作、科研都在导航里</span>
-          <span class="lnk-u">coe.cau.edu.cn</span>
+      <h3>学院 · 20 个</h3>
+      <div class="campus-grid" id="campus-all">
+        <a class="col mine" href="https://coe.cau.edu.cn" target="_blank" rel="noopener" data-q="工学院 coe 机械 工程 你的学院">
+          <span class="nm">工学院<span class="tag">你的</span></span>
+          <span class="u">coe.cau.edu.cn</span>
         </a>
+        <a class="col" href="http://cab.cau.edu.cn" target="_blank" rel="noopener" data-q="农学院 cab 作物 种子">
+          <span class="nm">农学院</span>
+          <span class="u">cab.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://yyxy.cau.edu.cn" target="_blank" rel="noopener" data-q="园艺学院 yyxy 园林 果树 蔬菜">
+          <span class="nm">园艺学院</span>
+          <span class="u">yyxy.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cpp.cau.edu.cn" target="_blank" rel="noopener" data-q="植物保护学院 cpp 植保 病虫害">
+          <span class="nm">植物保护学院</span>
+          <span class="u">cpp.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cbs.cau.edu.cn" target="_blank" rel="noopener" data-q="生物学院 cbs 生命 生物科学">
+          <span class="nm">生物学院</span>
+          <span class="u">cbs.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://zihuan.cau.edu.cn" target="_blank" rel="noopener" data-q="资源与环境学院 zihuan 资环 环境 生态">
+          <span class="nm">资源与环境学院</span>
+          <span class="u">zihuan.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cast1.cau.edu.cn" target="_blank" rel="noopener" data-q="动物科学技术学院 cast1 动科 畜牧">
+          <span class="nm">动物科学技术学院</span>
+          <span class="u">cast1.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cvm.cau.edu.cn" target="_blank" rel="noopener" data-q="动物医学院 cvm 动医 兽医">
+          <span class="nm">动物医学院</span>
+          <span class="u">cvm.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://spxy.cau.edu.cn" target="_blank" rel="noopener" data-q="食品科学与营养工程学院 spxy 食品 营养">
+          <span class="nm">食品科学与营养工程学院</span>
+          <span class="u">spxy.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://ciee.cau.edu.cn" target="_blank" rel="noopener" data-q="信息与电气工程学院 ciee 信电 电气 计算机">
+          <span class="nm">信息与电气工程学院</span>
+          <span class="u">ciee.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://water.cau.edu.cn" target="_blank" rel="noopener" data-q="水利与智能工程学院 water 水院 土木 水利">
+          <span class="nm">水利与智能工程学院</span>
+          <span class="u">water.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://sci.cau.edu.cn" target="_blank" rel="noopener" data-q="理学院 sci 数学 物理 化学 力学">
+          <span class="nm">理学院</span>
+          <span class="u">sci.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cem.cau.edu.cn" target="_blank" rel="noopener" data-q="经济管理学院 cem 经管 金融 会计">
+          <span class="nm">经济管理学院</span>
+          <span class="u">cem.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cohd.cau.edu.cn" target="_blank" rel="noopener" data-q="人文与发展学院 cohd 人发 法学 社会学 英语">
+          <span class="nm">人文与发展学院</span>
+          <span class="u">cohd.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cm.cau.edu.cn" target="_blank" rel="noopener" data-q="马克思主义学院 cm 思政">
+          <span class="nm">马克思主义学院</span>
+          <span class="u">cm.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://icb.cau.edu.cn" target="_blank" rel="noopener" data-q="国际学院 icb 中外合作 出国">
+          <span class="nm">国际学院</span>
+          <span class="u">icb.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://clst.cau.edu.cn" target="_blank" rel="noopener" data-q="土地科学与技术学院 clst 土科 土地 遥感">
+          <span class="nm">土地科学与技术学院</span>
+          <span class="u">clst.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://cgst.cau.edu.cn" target="_blank" rel="noopener" data-q="草业科学与技术学院 cgst 草业 草坪">
+          <span class="nm">草业科学与技术学院</span>
+          <span class="u">cgst.cau.edu.cn</span>
+        </a>
+        <a class="col" href="https://cft.cau.edu.cn" target="_blank" rel="noopener" data-q="未来技术学院 cft 前沿 交叉">
+          <span class="nm">未来技术学院</span>
+          <span class="u">cft.cau.edu.cn</span>
+        </a>
+        <a class="col" href="http://tyb1.cau.edu.cn" target="_blank" rel="noopener" data-q="体育教学部 tyb1 体育 体测 校园跑">
+          <span class="nm">体育教学部</span>
+          <span class="u">tyb1.cau.edu.cn</span>
+        </a>
+      </div>
+
+      <h3>工学院 · 常去栏目</h3>
+      <div class="grid" id="grid-college">
         <a class="lnk" href="https://coe.cau.edu.cn/col/col47056/index.html" target="_blank" rel="noopener" data-q="工学院 通知公告 通知">
-          <span class="lnk-t">学院通知公告</span>
+          <span class="lnk-t"><span class="pin">学院通知公告</span></span>
           <span class="lnk-d">评奖评优、竞赛报名、教学安排变更，比群里靠谱</span>
           <span class="lnk-u">coe.cau.edu.cn/col/col47056</span>
         </a>
@@ -418,15 +612,10 @@
           <span class="lnk-d">学院各专业的培养方向与课程结构</span>
           <span class="lnk-u">coe.cau.edu.cn/col/col29276</span>
         </a>
-        <a class="lnk" href="https://coe.cau.edu.cn/col/col28580/index.html" target="_blank" rel="noopener" data-q="工学院 行政事务 办事">
+        <a class="lnk" href="https://coe.cau.edu.cn/col/col28580/index.html" target="_blank" rel="noopener" data-q="工学院 行政事务 办事 证明 盖章">
           <span class="lnk-t">行政事务</span>
           <span class="lnk-d">开证明、盖章、材料提交等行政流程</span>
           <span class="lnk-u">coe.cau.edu.cn/col/col28580</span>
-        </a>
-        <a class="lnk" href="https://jwc.cau.edu.cn/art/2011/4/11/art_41137_763185.html" target="_blank" rel="noopener" data-q="上课节次 时间表 作息 第几节">
-          <span class="lnk-t">上课节次时间表</span>
-          <span class="lnk-d">第 1—12 节各是几点到几点，排课表和空教室都按它算</span>
-          <span class="lnk-u">jwc.cau.edu.cn · 查询服务</span>
         </a>
       </div>
       <p class="search-hint" id="hint" aria-live="polite"></p>
@@ -556,11 +745,19 @@
       <div class="sec-head">
         <p class="sec-tag"><span class="n">05</span>食堂 · 浴室 · 班车</p>
         <h2>几点开门，几点就没饭了</h2>
-        <p class="sec-desc">时间取自后勤保障处的公开通知，每天固定不随星期变化（班车除外）。表头的「开放 / 已闭」按你此刻的时间算。</p>
+        <p class="sec-desc">时间取自后勤保障处的公开通知，每天固定不随星期变化（班车除外）。表头的「开放 / 已闭」按你此刻的时间算；想按某个时刻一次看完，用下面这个滑轨版。</p>
+      </div>
+
+      <div class="toolband">
+        <div>
+          <p class="tb-t">按时刻查：拖一条滑轨，食堂浴室教室班车一起变</p>
+          <p class="tb-d">完整版能拖 0—24 时，看某一刻两校区哪儿开着，还带两校区平面图。</p>
+        </div>
+        <a class="tb-btn" href="https://wtsswt.github.io/cau-quick-lookup/" target="_blank" rel="noopener">打开滑轨版 <span aria-hidden="true">↗</span></a>
       </div>
 
       <div class="tbl-wrap">
-        <table>
+        <table data-cat="food">
           <caption>东校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
           <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
           <tbody>
@@ -575,7 +772,7 @@
       </div>
 
       <div class="tbl-wrap" style="margin-top:12px">
-        <table>
+        <table data-cat="food">
           <caption>西校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
           <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
           <tbody>
@@ -701,9 +898,9 @@
 
   /* ---------- 搜索：只筛入口卡片 ---------- */
   var q = document.getElementById("q");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q]"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q], .col[data-q]"));
   var hint = document.getElementById("hint");
-  var groups = ["grid-school","grid-college"];
+  var groups = ["grid-school","campus-all","grid-college"];
 
   function filter(){
     var v = (q.value || "").trim().toLowerCase();
@@ -766,11 +963,15 @@
   function mins(t){ var p = t.split(":"); return parseInt(p[0],10) * 60 + parseInt(p[1],10); }
   var nm = now.getHours() * 60 + now.getMinutes();
 
+  var foodOpen = 0;
+
   Array.prototype.forEach.call(document.querySelectorAll("tr[data-segs]"), function(tr){
     var segs = tr.dataset.segs.split(",").map(function(s){
       var p = s.split("-"); return [mins(p[0]), mins(p[1])];
     });
     var open = segs.some(function(sg){ return nm >= sg[0] && nm < sg[1]; });
+    var tbl = tr.parentNode && tr.parentNode.parentNode;
+    if (open && tbl && tbl.getAttribute("data-cat") === "food") foodOpen++;
     var el = tr.querySelector(".st");
     if (!el) return;
     if (open){
@@ -783,6 +984,16 @@
       el.textContent = nx ? "已闭 · " + pad(Math.floor(nx[0]/60)) + ":" + pad(nx[0]%60) + " 开" : "今日已闭";
     }
   });
+
+  var liveEl = document.getElementById("foodLive");
+  if (liveEl){
+    if (foodOpen){
+      liveEl.textContent = "现在 " + foodOpen + " 家开着";
+    } else {
+      liveEl.classList.add("none");
+      liveEl.textContent = "现在都关了";
+    }
+  }
 
   /* ---------- 班车：标出今天那张表 ---------- */
   var wd = now.getDay();
