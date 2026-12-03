@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CAU 生存指南 · 中国农业大学常用入口与生活时间</title>
+<meta name="description" content="中国农业大学常用网站、工学院入口、2026—2027 学年校历、选课与教务、校医院就医报销、食堂浴室班车开放时间，一页查完。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052d9'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    /* TDesign 基础色板：品牌蓝 + 中性灰阶 */
+    --brand:#0052d9;
+    --brand-hover:#366ef4;
+    --brand-press:#0034b5;
+    --brand-1:#f2f3ff;
+    --brand-2:#e3ebff;
+    --ink:rgba(0,0,0,.9);
+    --ink-2:rgba(0,0,0,.6);
+    --ink-3:rgba(0,0,0,.4);
+    --ink-4:rgba(0,0,0,.26);
+    --bg:#f3f3f3;
+    --bg-card:#fff;
+    --line:#e7e7e7;
+    --line-2:#dcdcdc;
+    --ok:#0e7a56;
+    --ok-bg:#e8f8f2;
+    --warn:#b25c07;
+    --warn-bg:#fff1e9;
+    --r:6px;
+    --r-lg:10px;
+    --sh:0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+    --sh-hover:0 4px 16px rgba(0,0,0,.10);
+    --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans);
+    font-size:clamp(14.5px,.25vw + 14px,16px);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{color:var(--brand-hover)}
+  ::selection{background:var(--brand-2);color:var(--brand-press)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+  /* ---------- 顶栏 ---------- */
+  .top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{display:flex;align-items:center;gap:clamp(10px,2vw,20px);height:56px}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+  .brand:hover{color:var(--ink)}
+  .brand .mark{
+    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;
+    background:var(--brand);color:#fff;font:700 11px/1 var(--mono);letter-spacing:.02em;
+  }
+  .search{
+    position:relative;flex:1;max-width:320px;margin-left:auto;display:flex;align-items:center;
+  }
+  .search svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:1.7;pointer-events:none}
+  .search input{
+    width:100%;height:44px;padding:0 12px 0 33px;
+    font:inherit;font-size:14px;color:var(--ink);
+    background:#fafafa;border:1px solid var(--line-2);border-radius:var(--r);
+    outline:none;transition:border-color .15s,background .15s,box-shadow .15s;
+    -webkit-appearance:none;appearance:none;
+  }
+  .search input::placeholder{color:var(--ink-3)}
+  .search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(0,82,217,.12)}
+
+  /* ---------- 首屏 ---------- */
+  .hero{padding:clamp(26px,4.6vw,52px) 0 clamp(18px,2.4vw,26px)}
+  .kicker{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font:600 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);
+  }
+  .kicker .dot{width:4px;height:4px;border-radius:50%;background:var(--brand-2)}
+  h1{
+    margin:.55em 0 .45em;
+    font-size:clamp(1.85rem,4.6vw + .5rem,2.9rem);
+    line-height:1.16;letter-spacing:-.025em;font-weight:700;
+    text-wrap:balance;
+  }
+  .lead{margin:0;max-width:50ch;color:var(--ink-2);font-size:clamp(14.5px,.9vw + 13px,16.5px)}
+  .now-line{
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
+    margin-top:clamp(16px,2.4vw,22px);
+    font-size:13px;color:var(--ink-2);
+  }
+  .now-line b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .now-line .sep{width:1px;height:12px;background:var(--line-2)}
+
+  .anchors{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(18px,2.6vw,26px)}
+  .anchors a{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 15px;
+    border:1px solid var(--line-2);border-radius:999px;background:#fff;
+    color:var(--ink);font-size:13.5px;white-space:nowrap;
+    transition:border-color .15s,color .15s,background .15s;
+  }
+  .anchors a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-1)}
+  .anchors a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+  /* ---------- 分区 ---------- */
+  .sec{padding:clamp(26px,4vw,44px) 0}
+  .sec + .sec{border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:clamp(16px,2.2vw,24px)}
+  .sec-tag{
+    display:flex;align-items:center;gap:9px;
+    font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--ink-3);
+  }
+  .sec-tag .n{
+    display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;
+    border-radius:4px;background:var(--brand-1);color:var(--brand);
+    font:700 11px/1 var(--mono);
+  }
+  h2{
+    margin:.42em 0 .3em;
+    font-size:clamp(1.3rem,2.2vw + .7rem,1.7rem);
+    line-height:1.3;letter-spacing:-.015em;font-weight:650;
+  }
+  .sec-desc{margin:0;color:var(--ink-2);font-size:14.5px;max-width:60ch}
+
+  h3{
+    margin:clamp(20px,2.6vw,28px) 0 10px;
+    font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;
+  }
+  h3::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---------- 链接卡片 ---------- */
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
+  .lnk{
+    display:flex;flex-direction:column;gap:2px;
+    min-height:44px;padding:13px 15px;
+    background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
+    color:var(--ink);
+    transition:border-color .15s,box-shadow .15s,transform .15s;
+  }
+  .lnk:hover{border-color:var(--brand);box-shadow:var(--sh-hover);transform:translateY(-1px);color:var(--ink)}
+  .lnk:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .lnk-t{font-size:15px;font-weight:600;line-height:1.4}
+  .lnk-t .pin{color:var(--brand)}
+  .lnk-d{font-size:13px;line-height:1.55;color:var(--ink-2)}
+  .lnk-u{font:11.5px/1.6 var(--mono);color:var(--ink-3);margin-top:auto;padding-top:4px;word-break:break-all}
+  .lnk[hidden]{display:none}
+
+  .search-hint{margin:10px 0 0;font-size:13px;color:var(--ink-3);min-height:20px}
+  .search-hint b{color:var(--brand);font-variant-numeric:tabular-nums}
+
+  /* ---------- 校历 ---------- */
+  .terms{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .term{
+    padding:14px 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
+    position:relative;
+  }
+  .term .t-name{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+  .term .t-date{margin-top:4px;font:12.5px/1.6 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .term .t-sub{margin-top:2px;font-size:12.5px;color:var(--ink-3)}
+  .term.is-now{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,82,217,.09)}
+  .term.is-now .t-name{color:var(--brand)}
+  .badge-now{
+    font:600 10.5px/1 var(--mono);letter-spacing:.06em;
+    padding:3px 5px;border-radius:3px;background:var(--brand);color:#fff;
+  }
+
+  .dl{display:grid;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+  .dl-row{display:flex;gap:14px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:14px}
+  .dl-row:last-child{border-bottom:0}
+  .dl-row .k{flex:0 0 8.5em;color:var(--ink-2);font-size:13.5px}
+  .dl-row .v{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+  .dl-row .v em{font-style:normal;color:var(--ink-3);font-size:12.5px;margin-left:6px}
+
+  /* ---------- 表格 ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:460px}
+  caption{
+    caption-side:top;text-align:left;padding:11px 15px;
+    font-size:13px;font-weight:600;color:var(--ink-2);background:#fafafa;border-bottom:1px solid var(--line);
+  }
+  caption span{font-weight:400;color:var(--ink-3);margin-left:8px}
+  th{
+    text-align:left;font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--ink-3);
+    padding:9px 15px;background:#fafafa;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{padding:10px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fafafa}
+  td.name{font-weight:600;white-space:nowrap}
+  td.name small{display:block;font-weight:400;font-size:12px;color:var(--ink-3);margin-top:1px;white-space:normal}
+  td.no{font:12px/1.6 var(--mono);color:var(--ink-3);white-space:nowrap}
+  td.time{font:12.5px/1.75 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .st{
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+    font-size:11.5px;line-height:1;padding:4px 6px;border-radius:4px;margin-left:6px;
+    vertical-align:1px;
+  }
+  .st::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .st.on{color:var(--ok);background:var(--ok-bg)}
+  .st.off{color:var(--ink-3);background:#f3f3f3}
+  .st.off::before{background:var(--ink-4)}
+  .st-today{font:600 10.5px/1 var(--mono);color:#fff;background:var(--brand);padding:3px 5px;border-radius:3px;margin-left:8px}
+
+  /* ---------- 流程 / 清单 ---------- */
+  .cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .panel{padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+  .panel h4{margin:0 0 9px;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+  .kv{display:flex;gap:12px;padding:6px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}
+  .kv:last-child{border-bottom:0;padding-bottom:0}
+  .kv .k{flex:0 0 5.6em;color:var(--ink-2);font-size:13px}
+  .kv .v{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+  .kv .v .mono{font-family:var(--mono);font-size:12.5px}
+
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:0}
+  ol.steps li{
+    counter-increment:s;position:relative;
+    padding:11px 0 11px 34px;border-bottom:1px solid var(--line);font-size:14px;
+  }
+  ol.steps li:last-child{border-bottom:0}
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:13px;
+    display:grid;place-items:center;width:21px;height:21px;border-radius:50%;
+    background:var(--brand-1);color:var(--brand);font:600 11.5px/1 var(--mono);
+  }
+  ol.steps li b{font-weight:600}
+  ol.steps li span{color:var(--ink-2);font-size:13.5px}
+
+  ul.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ul.check li{position:relative;padding-left:20px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  ul.check li::before{
+    content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;
+    border:1.5px solid var(--brand);border-radius:1px;transform:rotate(45deg);
+  }
+  ul.check li b{color:var(--ink);font-weight:600}
+
+  .note{
+    margin-top:14px;padding:11px 14px;font-size:13px;color:var(--ink-2);
+    background:var(--warn-bg);border-radius:var(--r);border-left:3px solid #e37318;
+  }
+  .note b{color:var(--warn)}
+
+  /* ---------- 电话 ---------- */
+  .tels{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+  .tel{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:44px;padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    color:var(--ink);font-size:13.5px;transition:border-color .15s,color .15s;
+  }
+  .tel:hover{border-color:var(--brand);color:var(--brand)}
+  .tel .num{font:12.5px/1 var(--mono);color:var(--ink-2);white-space:nowrap}
+  .tel:hover .num{color:var(--brand)}
+  .tel.urgent{border-color:#f5c2b8}
+  .tel.urgent .num{color:#c33}
+
+  /* ---------- 页脚 ---------- */
+  .foot{padding:clamp(24px,3.4vw,40px) 0 clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+  .foot p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2);max-width:74ch}
+  .foot .src{color:var(--ink-3);font-size:12.5px}
+  .sign{font-size:11.5px;color:rgba(0,0,0,.45)}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:768px){
+    .top-in{height:52px}
+    .brand span:last-child{display:none}
+    .search{max-width:none}
+    .dl-row{flex-direction:column;gap:2px}
+    .dl-row .k{flex:none}
+    table{min-width:520px}
+    caption{white-space:normal}
+  }
+  @media (min-width:769px){
+    h3{margin-top:26px}
+  }
+  @media (min-width:1024px){
+    .sec{padding:clamp(34px,3vw,46px) 0}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="mark">CAU</span><span>生存指南</span></a>
+    <label class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg>
+      <input id="q" type="search" placeholder="搜入口：图书馆、VPN、校医院…" aria-label="搜索常用入口" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero">
+      <p class="kicker">中国农业大学<span class="dot"></span>2026—2027 学年<span class="dot"></span>东校区 · 工学院</p>
+      <h1>在农大，先把这一页存下来</h1>
+      <p class="lead">常用入口、校历、选课、就医、食堂浴室班车——散在十几个站点和通知里的东西，收进一页。会变的时间都标了来源，其余都是能直接点开的入口。</p>
+      <div class="now-line">
+        <span>现在 <b id="clock">—</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span id="weeknote">—</span>
+      </div>
+      <nav class="anchors" aria-label="页面导航">
+        <a href="#links">常用入口</a>
+        <a href="#calendar">校历</a>
+        <a href="#course">选课教务</a>
+        <a href="#medical">就医</a>
+        <a href="#life">食堂浴室班车</a>
+        <a href="#phone">常用电话</a>
+      </nav>
+    </section>
+
+    <section class="sec" id="links">
+      <div class="sec-head">
+        <p class="sec-tag"><span class="n">01</span>常用入口</p>
+        <h2>每天都可能点开的那些网站</h2>
+        <p class="sec-desc">学号共 13 位，多数系统初始密码是身份证后 6 位，登录后先改。校外访问校内系统，先连「校外 VPN」。</p>
+      </div>
+
+      <h3>学校</h3>
+      <div class="grid" id="grid-school">
+        <a class="lnk" href="https://www.cau.edu.cn" target="_blank" rel="noopener" data-q="学校官网 cau.edu.cn 新闻 通知">
+          <span class="lnk-t">学校官网</span>
+          <span class="lnk-d">新闻、机构、通知的起点，导航栏里有「校内平台」和「校外 VPN」</span>
+          <span class="lnk-u">www.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://one.cau.edu.cn" target="_blank" rel="noopener" data-q="校内平台 办事大厅 统一身份认证 校历查询 正版软件">
+          <span class="lnk-t"><span class="pin">校内平台 · 办事大厅</span></span>
+          <span class="lnk-d">登录后 132 校历查询、902 正版软件、各类申请都在这里，最常用的一个入口</span>
+          <span class="lnk-u">one.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://jwc.cau.edu.cn" target="_blank" rel="noopener" data-q="本科生院 教务 选课手册 培养方案 成绩 考试">
+          <span class="lnk-t"><span class="pin">本科生院</span></span>
+          <span class="lnk-d">教务通知、选课手册、培养方案、查询服务与下载专区</span>
+          <span class="lnk-u">jwc.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://lib.cau.edu.cn" target="_blank" rel="noopener" data-q="图书馆 借书 数据库 知网 座位预约">
+          <span class="lnk-t">图书馆</span>
+          <span class="lnk-d">借阅、数据库、座位与研讨间预约，东区馆很新</span>
+          <span class="lnk-u">lib.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://mail.cau.edu.cn" target="_blank" rel="noopener" data-q="邮箱 邮件 mail 官方通知">
+          <span class="lnk-t">校园邮箱</span>
+          <span class="lnk-d">官方通知、海外申请、老师联系都会走这里，别只盯微信</span>
+          <span class="lnk-u">mail.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://vpn.cau.edu.cn" target="_blank" rel="noopener" data-q="vpn 校外 知网 选课 远程">
+          <span class="lnk-t">校外 VPN</span>
+          <span class="lnk-d">不在校网时访问知网、教务系统；账号密码同校内平台</span>
+          <span class="lnk-u">vpn.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://ehospital.cau.edu.cn" target="_blank" rel="noopener" data-q="校医院 就医 挂号 转诊 报销 医疗">
+          <span class="lnk-t">校医院</span>
+          <span class="lnk-d">门诊时间、转诊须知、每月公费医疗报销通知</span>
+          <span class="lnk-u">ehospital.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://www.cau.edu.cn/xxgk/bmhy/bm/index.htm" target="_blank" rel="noopener" data-q="部门黄页 电话 校医院 保卫处 后勤 教务处">
+          <span class="lnk-t">部门黄页</span>
+          <span class="lnk-d">全校机关部处的办公电话与邮箱，找人先查这一页</span>
+          <span class="lnk-u">www.cau.edu.cn/xxgk/bmhy/bm</span>
+        </a>
+        <a class="lnk" href="https://jjc.cau.edu.cn" target="_blank" rel="noopener" data-q="基建处 校园地图 平面图 东西校区">
+          <span class="lnk-t">校园平面图</span>
+          <span class="lnk-d">基建处的东、西校区现状图，找楼、带人参观时好用</span>
+          <span class="lnk-u">jjc.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://xxgk.cau.edu.cn" target="_blank" rel="noopener" data-q="信息公开 制度 文件 管理办法">
+          <span class="lnk-t">信息公开</span>
+          <span class="lnk-d">学籍、公费医疗、评奖等管理办法原文，遇到争议来这儿找依据</span>
+          <span class="lnk-u">xxgk.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://news.cau.edu.cn" target="_blank" rel="noopener" data-q="新闻 新闻网 讲座 活动">
+          <span class="lnk-t">新闻网</span>
+          <span class="lnk-d">校内新闻、讲座与活动报道</span>
+          <span class="lnk-u">news.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://www.cau.edu.cn/xxgk/jtdy/index.htm" target="_blank" rel="noopener" data-q="交通 怎么走 公交 地铁 校区 交通导游">
+          <span class="lnk-t">交通导游</span>
+          <span class="lnk-d">两个校区怎么走、周边公交地铁，官方版本</span>
+          <span class="lnk-u">www.cau.edu.cn/xxgk/jtdy</span>
+        </a>
+      </div>
+
+      <h3>工学院</h3>
+      <div class="grid" id="grid-college">
+        <a class="lnk" href="https://coe.cau.edu.cn" target="_blank" rel="noopener" data-q="工学院 coe 首页">
+          <span class="lnk-t"><span class="pin">工学院</span></span>
+          <span class="lnk-d">学院首页，本科教学、学生工作、科研都在导航里</span>
+          <span class="lnk-u">coe.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://coe.cau.edu.cn/col/col47056/index.html" target="_blank" rel="noopener" data-q="工学院 通知公告 通知">
+          <span class="lnk-t">学院通知公告</span>
+          <span class="lnk-d">评奖评优、竞赛报名、教学安排变更，比群里靠谱</span>
+          <span class="lnk-u">coe.cau.edu.cn/col/col47056</span>
+        </a>
+        <a class="lnk" href="https://coe.cau.edu.cn/col/col43271/index.html" target="_blank" rel="noopener" data-q="工学院 学生动态 活动 团委">
+          <span class="lnk-t">学生动态</span>
+          <span class="lnk-d">学院的学生活动、实践与团学通知</span>
+          <span class="lnk-u">coe.cau.edu.cn/col/col43271</span>
+        </a>
+        <a class="lnk" href="https://coe.cau.edu.cn/col/col29276/index.html" target="_blank" rel="noopener" data-q="工学院 专业设置 培养 课程">
+          <span class="lnk-t">专业设置</span>
+          <span class="lnk-d">学院各专业的培养方向与课程结构</span>
+          <span class="lnk-u">coe.cau.edu.cn/col/col29276</span>
+        </a>
+        <a class="lnk" href="https://coe.cau.edu.cn/col/col28580/index.html" target="_blank" rel="noopener" data-q="工学院 行政事务 办事">
+          <span class="lnk-t">行政事务</span>
+          <span class="lnk-d">开证明、盖章、材料提交等行政流程</span>
+          <span class="lnk-u">coe.cau.edu.cn/col/col28580</span>
+        </a>
+        <a class="lnk" href="https://jwc.cau.edu.cn/art/2011/4/11/art_41137_763185.html" target="_blank" rel="noopener" data-q="上课节次 时间表 作息 第几节">
+          <span class="lnk-t">上课节次时间表</span>
+          <span class="lnk-d">第 1—12 节各是几点到几点，排课表和空教室都按它算</span>
+          <span class="lnk-u">jwc.cau.edu.cn · 查询服务</span>
+        </a>
+      </div>
+      <p class="search-hint" id="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="sec" id="calendar">
+      <div class="sec-head">
+        <p class="sec-tag"><span class="n">02</span>校历</p>
+        <h2>2026—2027 学年，四段就够用</h2>
+        <p class="sec-desc">秋季学期 9 月中开学，寒假整整六周，春季学期 3 月 1 日开课，暑假从 7 月上旬放到 9 月初。节假日与调课以学校通知为准。</p>
+      </div>
+
+      <div class="terms" id="terms">
+        <div class="term" data-start="2026-09-14" data-end="2027-01-17">
+          <div class="t-name">秋季学期</div>
+          <div class="t-date">2026.09.14 — 2027.01.17</div>
+          <div class="t-sub">教学周 18 周 · 期末在第 18 周</div>
+        </div>
+        <div class="term" data-start="2027-01-18" data-end="2027-02-27">
+          <div class="t-name">寒假</div>
+          <div class="t-date">2027.01.18 — 2027.02.27</div>
+          <div class="t-sub">本科生 6 周 · 2 月 28 日报到注册</div>
+        </div>
+        <div class="term" data-start="2027-03-01" data-end="2027-07-04">
+          <div class="t-name">春季学期</div>
+          <div class="t-date">2027.03.01 — 2027.07.04</div>
+          <div class="t-sub">教学周 18 周 · 3 月 1 日开课</div>
+        </div>
+        <div class="term" data-start="2027-07-05" data-end="2027-09-04">
+          <div class="t-name">夏季学期及暑假</div>
+          <div class="t-date">2027.07.05 — 2027.09.04</div>
+          <div class="t-sub">教学活动由各学院自行安排</div>
+        </div>
+      </div>
+
+      <div class="dl">
+        <div class="dl-row"><span class="k">秋季教学周</span><span class="v">2026 年 9 月 14 日 — 2027 年 1 月 17 日<em>共 18 周</em></span></div>
+        <div class="dl-row"><span class="k">新生入学</span><span class="v">2026 年 8 月 28 日报到 · 9 月 11 日开学典礼 · 9 月 13 日注册</span></div>
+        <div class="dl-row"><span class="k">秋季运动会</span><span class="v">2026 年 10 月 24 日 — 25 日<em>新生运动会</em></span></div>
+        <div class="dl-row"><span class="k">寒假</span><span class="v">2027 年 1 月 18 日 — 2 月 27 日</span></div>
+        <div class="dl-row"><span class="k">春季注册</span><span class="v">2027 年 2 月 28 日 · 3 月 1 日开课</span></div>
+        <div class="dl-row"><span class="k">春季运动会</span><span class="v">2027 年 4 月 23 日 — 24 日</span></div>
+        <div class="dl-row"><span class="k">暑假</span><span class="v">2027 年 7 月 5 日 — 9 月 4 日</span></div>
+      </div>
+      <p class="note"><b>校历原文：</b>本科生院首页 →「学生服务」→「查询服务」→「校历查询」，或校内平台办事大厅的 132 号事项。国庆、中秋、元旦、清明、五一、端午的放假与调课，按当年国家规定另行通知，校历上只做标注。</p>
+    </section>
+
+    <section class="sec" id="course">
+      <div class="sec-head">
+        <p class="sec-tag"><span class="n">03</span>选课与教务</p>
+        <h2>要自己抢的其实只有几类课</h2>
+        <p class="sec-desc">大类平台课和专业必修由学校置入，不用选；真正要自己动手的是英语、体育、计算机、通识、美育、四史和专业选修。选课前先看清校区。</p>
+      </div>
+
+      <div class="grid">
+        <a class="lnk" href="https://one.cau.edu.cn" target="_blank" rel="noopener">
+          <span class="lnk-t"><span class="pin">教务平台 · 选课退课</span></span>
+          <span class="lnk-d">校内平台进入「本科生教务管理一体化平台」，选课、退课、成绩、培养方案都在这</span>
+          <span class="lnk-u">one.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://jwc.cau.edu.cn" target="_blank" rel="noopener">
+          <span class="lnk-t">选课手册与通知</span>
+          <span class="lnk-d">每学期选课前发布，含全部开设课程与选课要求，附件里有课程清单</span>
+          <span class="lnk-u">jwc.cau.edu.cn</span>
+        </a>
+        <a class="lnk" href="https://jwc.cau.edu.cn/col/col41137/index.html" target="_blank" rel="noopener">
+          <span class="lnk-t">查询服务</span>
+          <span class="lnk-d">培养方案、教材目录、上课节次时间表集中在这里</span>
+          <span class="lnk-u">jwc.cau.edu.cn/col/col41137</span>
+        </a>
+        <a class="lnk" href="https://vpn.cau.edu.cn" target="_blank" rel="noopener">
+          <span class="lnk-t">假期在校外选课</span>
+          <span class="lnk-d">先连校外 VPN，再进校内平台，否则教务系统打不开</span>
+          <span class="lnk-u">vpn.cau.edu.cn</span>
+        </a>
+      </div>
+
+      <h3>选课前后，这几条最容易踩坑</h3>
+      <ul class="check">
+        <li><b>体育、英语每学期各限 1 门</b>，且每一自然年要做一次《国家学生体质健康标准》测试；没选体育课的年份也要单独测，体测不合格该学期体育课算不通过。</li>
+        <li><b>计算机类 2 学分建议大一修完</b>——大二搬到西校区后，这类课开得少，容易卡毕业学分。</li>
+        <li><b>开学初有补退选</b>，学期中还会给后半学期开的课留一次退课机会。正选没抢到的课，补退选阶段常有空位漏出来。</li>
+        <li><b>校区要看清楚</b>。大一在东校区，大二起到西校区，跨校区上课要算上等班车的时间。</li>
+        <li><b>没有补考</b>，挂了就是重修，GPA 直接记账。学分越高的课对绩点影响越大，大一恰恰是学分最密的一学期。</li>
+        <li><b>智慧树（知到）</b>可选的线上课，通过后学分会统一置入系统，选课要求以通知为准。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="medical">
+      <div class="sec-head">
+        <p class="sec-tag"><span class="n">04</span>就医</p>
+        <h2>先去校医院，转诊认北医三院</h2>
+        <p class="sec-desc">计划内统招全日制学生享受本校公费医疗，但要先在校医院看，需要转诊时由医生开单。自己直接跑三甲，回来多半报不了。</p>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <h4>门诊与急诊</h4>
+          <div class="kv"><span class="k">门诊</span><span class="v">周一至周五　上午 <span class="mono">8:00—11:30</span></span></div>
+          <div class="kv"><span class="k">下午</span><span class="v">夏季 5—9 月 <span class="mono">13:30—17:30</span><br>冬季 10—4 月 <span class="mono">13:30—17:00</span></span></div>
+          <div class="kv"><span class="k">急诊</span><span class="v">周一至周日 24 小时<em style="font-style:normal;color:var(--ink-3);font-size:12.5px">（不设辅助科室检查）</em></span></div>
+          <div class="kv"><span class="k">挂号</span><span class="v">凭本人校园卡挂号，结账上传数据会提前 10 分钟停挂</span></div>
+        </div>
+        <div class="panel">
+          <h4>电话</h4>
+          <div class="kv"><span class="k">东区急诊</span><span class="v"><a class="mono" href="tel:01062736761">62736761</a></span></div>
+          <div class="kv"><span class="k">西区急诊</span><span class="v"><a class="mono" href="tel:01062732549">62732549</a></span></div>
+          <div class="kv"><span class="k">办公室</span><span class="v"><span class="mono">东 62737568 · 西 62732550</span></span></div>
+          <div class="kv"><span class="k">防保科</span><span class="v"><span class="mono">东 62736616 · 西 62732548</span></span></div>
+          <div class="kv"><span class="k">急救</span><span class="v"><span class="mono">120 / 999</span></span></div>
+        </div>
+      </div>
+
+      <h3>从挂号到报销，一条线走完</h3>
+      <ol class="steps">
+        <li><b>带校园卡去校医院挂号</b><span> —— 挂号、就诊、检查、取药一步步走，门诊可用校园卡、微信、支付宝。</span></li>
+        <li><b>要看专科或北医三院，先让医生开转诊单</b><span> —— 到挂号室盖转诊章，转诊单 30 天内有效；同一疾病同一科室需多次治疗，每月开一次即可。</span></li>
+        <li><b>去合同医院就诊</b><span> —— 一般只能转北京大学第三医院；传染、精神、肿瘤等特殊病种转对应专科医院。</span></li>
+        <li><b>留好四样东西</b><span> —— 发票、费用明细单、药品处方、转诊单。缺任何一样都报不了。急诊另加急诊诊断证明或急诊病历。</span></li>
+        <li><b>等每月一次的统一报销</b><span> —— 每月 26 日左右在校网、企业号「医疗卫生」和校医院公众号发通知，按通知的时间地点交材料。</span></li>
+      </ol>
+
+      <p class="note"><b>两个容易吃亏的点：</b>新生要等入学体检合格、注册学籍、建立健康档案后才开通公费医疗，这之前看病全自费；门诊票据当年有效，上一年度的最后一次报销在次年 1 月，过期作废。危重情况直接打 120 或就近二三级医院急诊，事后凭急诊材料照样能报，不用等转诊单。</p>
+    </section>
+
+    <section class="sec" id="life">
+      <div class="sec-head">
+        <p class="sec-tag"><span class="n">05</span>食堂 · 浴室 · 班车</p>
+        <h2>几点开门，几点就没饭了</h2>
+        <p class="sec-desc">时间取自后勤保障处的公开通知，每天固定不随星期变化（班车除外）。表头的「开放 / 已闭」按你此刻的时间算。</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>东校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
+          <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
+          <tbody>
+            <tr data-segs="6:30-10:30,10:30-13:00,16:30-19:00,19:00-22:00"><td class="name">公寓一食堂<small>夜宵餐车供应</small></td><td>公主楼一楼</td><td class="time">6:30—10:30　10:30—13:00<br>16:30—19:00　19:00—22:00 <span class="st"></span></td><td class="no">62737374</td></tr>
+            <tr data-segs="6:30-9:30,10:45-13:25,16:45-19:00,18:30-21:00"><td class="name">公寓二食堂</td><td>公主楼二楼</td><td class="time">6:30—9:30　10:45—13:25<br>16:45—19:00　18:30—21:00 <span class="st"></span></td><td class="no">51423508</td></tr>
+            <tr data-segs="6:30-10:30,10:30-13:00,16:30-19:00,19:00-22:00"><td class="name">公寓三食堂</td><td>王子楼地下</td><td class="time">6:30—10:30　10:30—13:00<br>16:30—19:00　19:00—22:00 <span class="st"></span></td><td class="no">62736634</td></tr>
+            <tr data-segs="6:30-10:30,10:30-13:00,16:30-19:00"><td class="name">公寓四食堂</td><td>研楼一楼</td><td class="time">6:30—10:30　10:30—13:00<br>16:30—19:00 <span class="st"></span></td><td class="no">62737807</td></tr>
+            <tr data-segs="6:30-9:00,10:30-13:00,16:30-19:00"><td class="name">民族风味食堂</td><td>研楼南侧</td><td class="time">6:30—9:00　10:30—13:00<br>16:30—19:00 <span class="st"></span></td><td class="no">62736626</td></tr>
+            <tr data-segs="10:00-21:00"><td class="name">风味餐厅</td><td>研楼二楼</td><td class="time">10:00—21:00 连续营业 <span class="st"></span></td><td class="no">62736312</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table>
+          <caption>西校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
+          <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
+          <tbody>
+            <tr data-segs="6:40-9:30,10:40-13:00,16:40-19:00"><td class="name">颐一食堂</td><td>—</td><td class="time">6:40—9:30　10:40—13:00<br>16:40—19:00 <span class="st"></span></td><td class="no">62733657</td></tr>
+            <tr data-segs="10:00-14:00,16:30-20:30"><td class="name">颐二食堂</td><td>风味窗口</td><td class="time">10:00—14:00　16:30—20:30 <span class="st"></span></td><td class="no">62731996</td></tr>
+            <tr data-segs="10:30-14:00,16:30-19:00,19:00-22:30"><td class="name">颐三食堂<small>快餐部</small></td><td>—</td><td class="time">10:30—14:00　16:30—19:00<br>19:00—22:30 <span class="st"></span></td><td class="no">62732858</td></tr>
+            <tr data-segs="10:30-13:30,16:30-21:00"><td class="name">颐三食堂<small>中餐部</small></td><td>—</td><td class="time">10:30—13:30　16:30—21:00 <span class="st"></span></td><td class="no">62732858</td></tr>
+            <tr data-segs="8:00-22:00"><td class="name">颐四食堂</td><td>—</td><td class="time">8:00—22:00 连续营业 <span class="st"></span></td><td class="no">62898318</td></tr>
+            <tr data-segs="7:00-10:00,11:00-13:00,17:00-19:00,19:00-21:00"><td class="name">和园食堂<small>一层 · 夜宵餐车供应</small></td><td>—</td><td class="time">7:00—10:00　11:00—13:00<br>17:00—19:00　19:00—21:00 <span class="st"></span></td><td class="no">62732968</td></tr>
+            <tr data-segs="11:00-13:30,17:00-19:30"><td class="name">和园食堂<small>二层</small></td><td>—</td><td class="time">11:00—13:30　17:00—19:30 <span class="st"></span></td><td class="no">62732968</td></tr>
+            <tr data-segs="6:30-9:30,10:00-14:00,16:00-20:00"><td class="name">民族风味食堂</td><td>—</td><td class="time">6:30—9:30　10:00—14:00<br>16:00—20:00 <span class="st"></span></td><td class="no">62733054</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table>
+          <caption>浴室<span>后勤保障处 · 2026.8.27</span></caption>
+          <thead><tr><th>浴室</th><th>位置</th><th>开放时间</th><th>电话</th></tr></thead>
+          <tbody>
+            <tr data-segs="15:30-23:30"><td class="name">东区大浴室</td><td>研楼东侧 · 一层男部、二层女部</td><td class="time">15:30—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">一号公寓浴室</td><td>公主楼 A、B 座</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">三号公寓浴室<small>一楼北侧</small></td><td>—</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">三号公寓浴室<small>一楼南侧</small></td><td>—</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">西区新浴室</td><td>原浴室女部 · 二层男部、三层女部</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62732385</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>能通宵自习的教室</h3>
+      <div class="cols">
+        <div class="panel">
+          <h4>东校区 · 全天开放</h4>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75">二教 103、105、106、108 通宵自习，其余教学楼 <span style="font-family:var(--mono);font-size:12.5px">6:30—23:00</span>（一教、二教、三教、主楼）。<br>值班 <a class="mono" href="tel:13522767613" style="font-family:var(--mono);font-size:12.5px">13522767613</a></p>
+        </div>
+        <div class="panel">
+          <h4>西校区 · 全天开放</h4>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.75">新教 2115、2117、2119、2121、2123 通宵自习，其余 <span style="font-family:var(--mono);font-size:12.5px">6:30—23:00</span>（旧教、新教、兽医 145、土化 174 等）。<br>值班 <a href="tel:01062731263" style="font-family:var(--mono);font-size:12.5px">62731263</a></p>
+        </div>
+      </div>
+      <p class="note"><b>教室空不空要看课表：</b>上面只是楼门开关时间，具体哪间没课得看门口告示或教务系统的教室安排，考试周会另有占用。</p>
+
+      <h3>东西校区班车</h3>
+      <p class="sec-desc" style="margin-bottom:10px">东区在民主楼北侧上车，西区在颐园广场西侧，乘车要带校园卡或工作证。原表没标方向的班次，这里照实留空。</p>
+      <div class="tbl-wrap">
+        <table data-bus="weekday">
+          <caption>工作日（周一至周五）<span>后勤保障处 · 2026.8.29</span></caption>
+          <thead><tr><th>发车时间</th><th>方向</th><th>车辆数</th></tr></thead>
+          <tbody>
+            <tr><td class="time">7:10</td><td>东区 → 西区</td><td>1 辆</td></tr>
+            <tr><td class="time">7:10</td><td>西区 → 东区</td><td>2 辆</td></tr>
+            <tr><td class="time">8:20　9:20　10:20　11:20<br>12:20　13:20　14:20　15:20<br>16:20　17:40</td><td>双向（原表未标方向）</td><td>1 辆</td></tr>
+            <tr><td class="time">18:20</td><td>东区 → 西区</td><td>1 辆</td></tr>
+            <tr><td class="time">18:20</td><td>西区 → 东区</td><td>2 辆</td></tr>
+            <tr><td class="time">22:00</td><td>东区 → 西区</td><td>2 辆</td></tr>
+            <tr><td class="time">22:00</td><td>西区 → 东区</td><td>1 辆</td></tr>
+            <tr><td class="time">22:30</td><td>原表未标方向</td><td>1 辆</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table data-bus="weekend">
+          <caption>双休日<span>非调休</span></caption>
+          <thead><tr><th>发车时间</th><th>方向</th><th>车辆数</th></tr></thead>
+          <tbody>
+            <tr><td class="time">7:20　11:30　13:00<br>17:00　18:20</td><td>双向（原表未标方向）</td><td>2 辆</td></tr>
+            <tr><td class="time">22:00</td><td>东区 → 西区</td><td>2 辆</td></tr>
+            <tr><td class="time">22:00</td><td>西区 → 东区</td><td>1 辆</td></tr>
+            <tr><td class="time">22:30</td><td>原表未标方向</td><td>1 辆</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table data-bus="holiday">
+          <caption>国家法定节假日<span>班车大轿车工作日停运</span></caption>
+          <thead><tr><th>发车时间</th><th>方向</th><th>车辆数</th></tr></thead>
+          <tbody>
+            <tr><td class="time">8:00　11:30　13:00　17:00</td><td>双向（原表未标方向）</td><td>1 辆</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="phone">
+      <div class="sec-head">
+        <p class="sec-tag"><span class="n">06</span>常用电话</p>
+        <h2>手机里存下来，比翻网页快</h2>
+        <p class="sec-desc">校内固话区号 010，号码 8 位；表中「东」指东校区，「西」指西校区。</p>
+      </div>
+      <div class="tels">
+        <a class="tel urgent" href="tel:01062736761"><span>校医院急诊 · 东</span><span class="num">62736761</span></a>
+        <a class="tel urgent" href="tel:01062732549"><span>校医院急诊 · 西</span><span class="num">62732549</span></a>
+        <a class="tel urgent" href="tel:01062736110"><span>保卫处 · 东</span><span class="num">62736110</span></a>
+        <a class="tel urgent" href="tel:01062731110"><span>保卫处 · 西</span><span class="num">62731110</span></a>
+        <a class="tel" href="tel:01062738000"><span>网络中心（校园卡按 0）</span><span class="num">62738000</span></a>
+        <a class="tel" href="tel:01062736877"><span>后勤保障处</span><span class="num">62736877</span></a>
+        <a class="tel" href="tel:01062736417"><span>本科生院</span><span class="num">62736417</span></a>
+        <a class="tel" href="tel:01062736428"><span>工学院</span><span class="num">62736428</span></a>
+        <a class="tel" href="tel:01062736491"><span>图书馆</span><span class="num">62736491</span></a>
+        <a class="tel" href="tel:01062737840"><span>信息化办公室</span><span class="num">62737840</span></a>
+        <a class="tel" href="tel:01051423169"><span>就业创业办公室</span><span class="num">51423169</span></a>
+        <a class="tel" href="tel:01062736234"><span>水电暖维修 · 东</span><span class="num">62736234</span></a>
+        <a class="tel" href="tel:01062733375"><span>水电暖维修 · 西</span><span class="num">62733375</span></a>
+        <a class="tel" href="tel:01062737568"><span>校医院办公室 · 东</span><span class="num">62737568</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>时间与流程来自后勤保障处、校医院、本科生院的公开通知与部门黄页；校历按学校 2026—2027 学年校历整理。设施时间与班车可能因假期、维修临时调整，以现场与最新通知为准。</p>
+    <p class="src">最后核对 2026 年 12 月。　<span class="sign">© 2026 swt · AI 辅助生成</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 搜索：只筛入口卡片 ---------- */
+  var q = document.getElementById("q");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q]"));
+  var hint = document.getElementById("hint");
+  var groups = ["grid-school","grid-college"];
+
+  function filter(){
+    var v = (q.value || "").trim().toLowerCase();
+    var hit = 0;
+    cards.forEach(function(c){
+      var text = (c.dataset.q + " " + c.textContent).toLowerCase();
+      var ok = !v || text.indexOf(v) > -1;
+      c.hidden = !ok;
+      if (ok) hit++;
+    });
+    groups.forEach(function(id){
+      var g = document.getElementById(id);
+      if (!g) return;
+      var any = Array.prototype.some.call(g.children, function(c){ return !c.hidden; });
+      g.hidden = !any;
+      var prev = g.previousElementSibling;
+      if (prev && prev.tagName === "H3") prev.hidden = !any;
+    });
+    hint.textContent = v ? ("筛出 " + hit + " 个入口") : "";
+  }
+  if (q) q.addEventListener("input", filter);
+
+  /* ---------- 时刻与周次 ---------- */
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  var now = new Date();
+  var clock = document.getElementById("clock");
+  if (clock) clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+  var terms = Array.prototype.slice.call(document.querySelectorAll("#terms .term"));
+  var y0 = now.getFullYear(), m0 = now.getMonth() + 1, d0 = now.getDate();
+  var cur = y0 * 10000 + m0 * 100 + d0;
+  function num(s){ return parseInt(s.replace(/-/g, ""), 10); }
+  var weekEl = document.getElementById("weeknote");
+  var marked = false;
+
+  terms.forEach(function(t){
+    var s = num(t.dataset.start), e = num(t.dataset.end);
+    if (cur >= s && cur <= e){
+      var badge = document.createElement("span");
+      badge.className = "badge-now";
+      badge.textContent = "当前";
+      t.querySelector(".t-name").appendChild(badge);
+      t.classList.add("is-now");
+      marked = true;
+      if (weekEl){
+        // 教学周：从学期首周周一算起
+        var start = new Date(t.dataset.start + "T00:00:00");
+        var diff = Math.floor((now - start) / 86400000);
+        var wk = Math.floor(diff / 7) + 1;
+        var name = t.querySelector(".t-name").firstChild.nodeValue;
+        weekEl.textContent = wk > 0 && wk <= 20
+          ? name + " 第 " + wk + " 周"
+          : name + " 第 " + diff + " 天";
+      }
+    }
+  });
+  if (!marked && weekEl) weekEl.textContent = "假期中";
+
+  /* ---------- 开放状态 ---------- */
+  function mins(t){ var p = t.split(":"); return parseInt(p[0],10) * 60 + parseInt(p[1],10); }
+  var nm = now.getHours() * 60 + now.getMinutes();
+
+  Array.prototype.forEach.call(document.querySelectorAll("tr[data-segs]"), function(tr){
+    var segs = tr.dataset.segs.split(",").map(function(s){
+      var p = s.split("-"); return [mins(p[0]), mins(p[1])];
+    });
+    var open = segs.some(function(sg){ return nm >= sg[0] && nm < sg[1]; });
+    var el = tr.querySelector(".st");
+    if (!el) return;
+    if (open){
+      var next = segs.filter(function(sg){ return sg[1] > nm; }).sort(function(a,b){ return a[1]-b[1]; })[0];
+      el.className = "st on";
+      el.textContent = "开放 · 至 " + (next ? pad(Math.floor(next[1]/60)) + ":" + pad(next[1]%60) : "—");
+    } else {
+      var nx = segs.filter(function(sg){ return sg[0] > nm; }).sort(function(a,b){ return a[0]-b[0]; })[0];
+      el.className = "st off";
+      el.textContent = nx ? "已闭 · " + pad(Math.floor(nx[0]/60)) + ":" + pad(nx[0]%60) + " 开" : "今日已闭";
+    }
+  });
+
+  /* ---------- 班车：标出今天那张表 ---------- */
+  var wd = now.getDay();
+  var key = (wd === 0 || wd === 6) ? "weekend" : "weekday";
+  var t = document.querySelector('table[data-bus="' + key + '"]');
+  if (t){
+    var tag = document.createElement("span");
+    tag.className = "st-today";
+    tag.textContent = "今天";
+    t.querySelector("caption").appendChild(tag);
+  }
+})();
+</script>
+</body>
+</html>
