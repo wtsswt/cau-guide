@@ -5,325 +5,327 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>CAU 生存指南 · 中国农业大学常用入口与生活时间</title>
-<meta name="description" content="中国农业大学常用网站、20 个学院通知、2026—2027 学年校历、选课、就医报销、食堂浴室班车开放时间。">
+<meta name="description" content="中国农业大学常用网站、20 个学院、2026—2027 学年校历、选课、就医报销、食堂浴室班车开放时间。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052d9'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    /* TDesign 基础色板：品牌蓝 + 中性灰阶 */
-    --brand:#0052d9;
-    --brand-hover:#366ef4;
-    --brand-press:#0034b5;
-    --brand-1:#f2f3ff;
-    --brand-2:#e3ebff;
-    --ink:rgba(0,0,0,.9);
-    --ink-2:rgba(0,0,0,.6);
-    --ink-3:rgba(0,0,0,.4);
-    --ink-4:rgba(0,0,0,.26);
-    --bg:#f3f3f3;
-    --bg-card:#fff;
-    --line:#e7e7e7;
-    --line-2:#dcdcdc;
-    --ok:#0e7a56;
-    --ok-bg:#e8f8f2;
-    --warn:#b25c07;
-    --warn-bg:#fff1e9;
-    --r:6px;
-    --r-lg:10px;
-    --sh:0 1px 2px rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
-    --sh-hover:0 4px 16px rgba(0,0,0,.10);
+    /* 纸白底 + 墨绿：校园手册的配色，不用模板蓝 */
+    --green:#1c5240;
+    --green-d:#123a2d;
+    --green-l:#eef3ee;
+    --green-l2:#d8e4da;
+    --ink:#1b1c17;
+    --ink-2:#54554a;
+    --ink-3:#8a887a;
+    --ink-4:#b5b2a3;
+    --paper:#f7f4ec;
+    --bg-card:#ffffff;
+    --line:#e4dfd1;
+    --line-2:#d6d0c0;
+    --ok:#1c5240;
+    --ok-bg:#eaf2eb;
+    --warn:#9c5a12;
+    --warn-bg:#fbf2e2;
+    --red:#a33a2c;
+    --r:3px;
+    --r-lg:5px;
+    --sh:0 1px 2px rgba(28,45,32,.045);
+    --sh-hover:0 8px 22px -14px rgba(20,45,32,.55);
     --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
+    margin:0; background:var(--paper); color:var(--ink);
     font-family:var(--sans);
     font-size:clamp(14.5px,.25vw + 14px,16px);
-    line-height:1.7;
+    line-height:1.72;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--brand);text-decoration:none}
-  a:hover{color:var(--brand-hover)}
-  ::selection{background:var(--brand-2);color:var(--brand-press)}
+  a{color:var(--green);text-decoration:none}
+  a:hover{color:var(--green-d)}
+  ::selection{background:var(--green-l2);color:var(--green-d)}
 
-  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,34px)}
 
   /* ---------- 顶栏 ---------- */
   .top{
     position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.88);
-    backdrop-filter:saturate(180%) blur(12px);
-    -webkit-backdrop-filter:saturate(180%) blur(12px);
-    border-bottom:1px solid var(--line);
+    background:var(--green);
+    box-shadow:0 1px 0 rgba(0,0,0,.12);
   }
   .top-in{display:flex;align-items:center;gap:clamp(10px,2vw,20px);height:56px}
-  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:650;letter-spacing:-.01em;white-space:nowrap}
-  .brand:hover{color:var(--ink)}
+  .brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+  .brand:hover{color:#fff}
   .brand .mark{
-    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;
-    background:var(--brand);color:#fff;font:700 11px/1 var(--mono);letter-spacing:.02em;
+    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:2px;
+    background:#fff;color:var(--green);font:700 10.5px/1 var(--mono);letter-spacing:.04em;
   }
-  .search{
-    position:relative;flex:1;max-width:320px;margin-left:auto;display:flex;align-items:center;
-  }
-  .search svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:1.7;pointer-events:none}
+  .search{position:relative;flex:1;max-width:300px;margin-left:auto;display:flex;align-items:center}
+  .search svg{position:absolute;left:11px;width:15px;height:15px;stroke:rgba(255,255,255,.66);fill:none;stroke-width:1.7;pointer-events:none}
   .search input{
-    width:100%;height:44px;padding:0 12px 0 33px;
-    font:inherit;font-size:14px;color:var(--ink);
-    background:#fafafa;border:1px solid var(--line-2);border-radius:var(--r);
-    outline:none;transition:border-color .15s,background .15s,box-shadow .15s;
+    width:100%;height:42px;padding:0 12px 0 33px;
+    font:inherit;font-size:13.5px;color:#fff;
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:2px;
+    outline:none;transition:border-color .15s,background .15s;
     -webkit-appearance:none;appearance:none;
   }
-  .search input::placeholder{color:var(--ink-3)}
-  .search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(0,82,217,.12)}
+  .search input::placeholder{color:rgba(255,255,255,.60)}
+  .search input:focus{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.18)}
 
   /* ---------- 首屏 ---------- */
-  .hero{padding:clamp(26px,4.6vw,52px) 0 clamp(18px,2.4vw,26px)}
+  .hero{padding:clamp(30px,5.2vw,62px) 0 clamp(20px,2.6vw,30px)}
   .kicker{
     display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    font:600 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);
+    font:600 11.5px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green);
   }
-  .kicker .dot{width:4px;height:4px;border-radius:50%;background:var(--brand-2)}
+  .kicker::before{content:"";flex:none;width:26px;height:1px;background:var(--green)}
+  .kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--green-l2)}
   h1{
-    margin:.55em 0 .45em;
-    font-size:clamp(1.85rem,4.6vw + .5rem,2.9rem);
-    line-height:1.16;letter-spacing:-.025em;font-weight:700;
+    margin:.44em 0 0;
+    font-size:clamp(1.95rem,4.8vw + .55rem,3.05rem);
+    line-height:1.14;letter-spacing:-.012em;font-weight:700;
     text-wrap:balance;
   }
-  .lead{margin:0;max-width:none;color:var(--ink-2);font-size:clamp(14.5px,.9vw + 13px,16.5px)}
+  .lead{margin:16px 0 0;max-width:none;color:var(--ink-2);font-size:clamp(14px,.85vw + 12.6px,16px)}
   .now-line{
     display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;
-    margin-top:clamp(16px,2.4vw,22px);
-    font-size:13px;color:var(--ink-2);
+    margin-top:clamp(16px,2.2vw,22px);
+    font:12.5px/1.6 var(--mono);color:var(--ink-3);
   }
   .now-line b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-  .now-line .sep{width:1px;height:12px;background:var(--line-2)}
+  .now-line .sep{width:1px;height:11px;background:var(--line-2)}
 
   /* ---------- 首屏导航 ---------- */
-  .jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(20px,3vw,30px)}
+  .jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:clamp(22px,3.2vw,34px)}
   .jt{
-    display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;
-    align-content:center;align-items:center;column-gap:12px;row-gap:3px;
-    padding:14px 15px;min-height:86px;
-    background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+    display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+    align-content:center;align-items:center;column-gap:11px;row-gap:3px;
+    position:relative;padding:14px 32px 14px 14px;min-height:84px;
+    box-shadow:var(--sh);
+    background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
     color:var(--ink);
-    transition:border-color .15s,box-shadow .15s,transform .15s;
+    transition:border-color .18s,background .18s,box-shadow .18s;
   }
-  .jt:hover{border-color:var(--brand);box-shadow:var(--sh-hover);transform:translateY(-2px);color:var(--ink)}
-  .jt:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  .jt-ico{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--brand-1);color:var(--brand)}
-  .jt-ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .jt-t{grid-column:2;grid-row:1;font-size:15.5px;font-weight:650;line-height:1.35;letter-spacing:-.01em}
-  .jt-d{grid-column:2;grid-row:2;font-size:12.5px;color:var(--ink-2);line-height:1.45}
-  .jt-go{grid-column:3;grid-row:1 / span 2;font-size:12px;color:var(--ink-3)}
-  .jt:hover .jt-go{color:var(--brand)}
+  .jt:hover{
+    border-color:var(--green-l2);background:#fcfdfa;
+    box-shadow:inset 3px 0 0 var(--green),var(--sh-hover);
+    color:var(--ink);
+  }
+  .jt:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .jt-ico{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:3px;background:var(--green-l);color:var(--green)}
+  .jt-ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .jt-t{grid-column:2;grid-row:1;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+  .jt-d{grid-column:2;grid-row:2;font-size:12px;color:var(--ink-2);line-height:1.45}
+  .jt-go{position:absolute;top:11px;right:11px;display:block;color:var(--ink-3);transition:color .18s,transform .18s}
+  .jt-go svg{display:block;width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+  .jt:hover .jt-go{color:var(--green);transform:translate(1px,-1px)}
   .jt .live{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
   .jt .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}
   .jt .live.none::before{background:var(--ink-4)}
 
-  /* ---------- 学院小卡 ---------- */
-  .campus-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+  /* ---------- 学院目录 ---------- */
+  .campus-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));
+    border-top:1px solid var(--line);
+  }
   .col{
-    display:flex;align-items:center;gap:6px;
-    min-height:52px;padding:8px 9px 8px 12px;
-    background:#fff;border:1px solid var(--line);border-radius:var(--r);
-    font-size:13.5px;line-height:1.4;
-    transition:border-color .15s,box-shadow .15s;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+    min-height:54px;padding:9px 14px 9px 2px;
+    border-bottom:1px solid var(--line);
+    color:var(--ink);font-size:13.5px;line-height:1.4;
+    transition:color .15s,padding-left .15s;
   }
-  .col:hover,.col:focus-within{border-color:var(--brand);box-shadow:var(--sh-hover)}
-  .col .nm{flex:1;min-width:0;color:var(--ink);padding:5px 0}
-  .col .nm:hover{color:var(--brand)}
-  .col .nm:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
-  .col .tg{
-    flex:none;font-size:11.5px;line-height:1;color:var(--ink-3);
-    padding:7px 8px;border-radius:4px;background:#f4f4f4;white-space:nowrap;
-    transition:background .15s,color .15s;
-  }
-  .col .tg:hover{background:var(--brand-1);color:var(--brand)}
-  .col .tg:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+  .col:hover{color:var(--green);padding-left:6px;box-shadow:inset 2px 0 0 var(--green)}
+  .col:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .col .nm{max-width:100%;line-height:1.45}
+  .col .u{font:10.5px/1.5 var(--mono);color:var(--ink-4);transition:color .15s}
+  .col:hover .u{color:var(--green)}
+  .col:hover .nm{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
 
   /* ---------- 工具带 ---------- */
   .toolband{
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;
-    margin-bottom:16px;padding:13px 16px;
-    background:var(--brand-1);border:1px solid var(--brand-2);border-radius:var(--r-lg);
+    margin-bottom:16px;padding:14px 16px;
+    background:var(--green-l);border:1px solid var(--green-l2);border-radius:var(--r);
   }
   .toolband p{margin:0}
-  .tb-t{font-size:14px;font-weight:600;line-height:1.45}
-  .tb-d{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:1px!important}
+  .tb-t{font-size:13.5px;font-weight:600;line-height:1.45}
+  .tb-d{font-size:12px;color:var(--ink-2);line-height:1.5;margin-top:2px!important}
   .tb-btn{
-    display:inline-flex;align-items:center;gap:5px;flex:none;
-    min-height:44px;padding:0 16px;border-radius:var(--r);
-    background:var(--brand);color:#fff;font-size:13.5px;font-weight:500;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    min-height:44px;padding:0 16px;border-radius:2px;
+    background:var(--green);color:#fff;font-size:13px;font-weight:500;white-space:nowrap;
     transition:background .15s;
   }
-  .tb-btn:hover{background:var(--brand-hover);color:#fff}
+  .tb-btn:hover{background:var(--green-d);color:#fff}
 
   /* ---------- 分区 ---------- */
-  .sec{padding:clamp(26px,4vw,44px) 0;scroll-margin-top:74px}
+  .sec{padding:clamp(28px,4.2vw,48px) 0;scroll-margin-top:74px}
   .sec + .sec{border-top:1px solid var(--line)}
-  .sec-head{margin-bottom:clamp(16px,2.2vw,24px)}
-  h2 .n{
-    display:inline-block;vertical-align:2px;margin-right:10px;
-    padding:3px 6px;border-radius:4px;background:var(--brand-1);color:var(--brand);
-    font:700 11px/1 var(--mono);letter-spacing:.02em;
-  }
+  .sec-head{margin-bottom:clamp(18px,2.4vw,26px)}
   h2{
-    margin:.42em 0 .3em;
-    font-size:clamp(1.3rem,2.2vw + .7rem,1.7rem);
-    line-height:1.3;letter-spacing:-.015em;font-weight:650;
+    margin:0 0 .4em;
+    display:flex;align-items:center;gap:14px;
+    font-size:clamp(1.28rem,2vw + .72rem,1.7rem);
+    line-height:1.3;letter-spacing:-.02em;font-weight:700;
   }
-  .sec-desc{margin:0;color:var(--ink-2);font-size:14.5px;max-width:60ch}
+  h2::after{content:"";flex:1;min-width:16px;height:1px;background:var(--line)}
+  h2 .n{flex:none;font:600 11.5px/1 var(--mono);color:var(--green);letter-spacing:.06em;padding-top:3px}
+  .sec-desc{margin:0;color:var(--ink-2);font-size:13.5px;max-width:62ch}
 
   h3{
-    margin:clamp(20px,2.6vw,28px) 0 10px;
-    font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink-2);
-    display:flex;align-items:center;gap:8px;
+    margin:clamp(22px,2.8vw,30px) 0 12px;
+    font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--ink-3);
+    display:flex;align-items:center;gap:9px;
   }
+  h3::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--green)}
   h3::after{content:"";flex:1;height:1px;background:var(--line)}
 
   /* ---------- 链接卡片 ---------- */
-  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}
+  .grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr))}
   .lnk{
-    display:flex;flex-direction:column;gap:2px;
-    min-height:44px;padding:13px 15px;
-    background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
+    display:flex;flex-direction:column;gap:3px;
+    min-height:44px;padding:14px 15px;
+    background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);
     color:var(--ink);
-    transition:border-color .15s,box-shadow .15s,transform .15s;
+    transition:border-color .15s,background .15s,box-shadow .15s;
   }
-  .lnk:hover{border-color:var(--brand);box-shadow:var(--sh-hover);transform:translateY(-1px);color:var(--ink)}
-  .lnk:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-  .lnk-t{font-size:15px;font-weight:600;line-height:1.4}
-  .lnk-t .pin{color:var(--brand)}
-  .lnk-d{font-size:13px;line-height:1.55;color:var(--ink-2)}
-  .lnk-u{font:11.5px/1.6 var(--mono);color:var(--ink-3);margin-top:auto;padding-top:4px;word-break:break-all}
+  .lnk:hover{border-color:var(--green-l2);background:#fcfdfa;box-shadow:var(--sh-hover);color:var(--ink)}
+  .lnk:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .lnk-t{font-size:14.5px;font-weight:600;line-height:1.42}
+  .lnk-t .pin{color:var(--green)}
+  .lnk-d{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+  .lnk-u{font:11px/1.5 var(--mono);color:var(--ink-4);margin-top:auto;padding-top:5px;word-break:break-all}
   .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lnk[hidden]{display:none}
   h3[hidden], .grid[hidden], .campus-grid[hidden], .col[hidden]{display:none!important}
 
-  .search-hint{margin:10px 0 0;font-size:13px;color:var(--ink-3);min-height:20px}
-  .search-hint b{color:var(--brand);font-variant-numeric:tabular-nums}
+  .search-hint{margin:10px 0 0;font-size:12.5px;color:var(--ink-3);min-height:20px}
+  .search-hint b{color:var(--green);font-variant-numeric:tabular-nums}
 
   /* ---------- 校历 ---------- */
-  .terms{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+  .terms{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,198px),1fr))}
   .term{
-    padding:14px 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
+    padding:15px 16px;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);
     position:relative;
   }
-  .term .t-name{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
-  .term .t-date{margin-top:4px;font:12.5px/1.6 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
-  .term .t-sub{margin-top:2px;font-size:12.5px;color:var(--ink-3)}
-  .term.is-now{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,82,217,.09)}
-  .term.is-now .t-name{color:var(--brand)}
+  .term .t-name{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600}
+  .term .t-date{margin-top:5px;font:11.5px/1.6 var(--mono);color:var(--ink-2);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .term .t-sub{margin-top:2px;font-size:12px;color:var(--ink-3)}
+  .term.is-now{border-color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
+  .term.is-now .t-name{color:var(--green)}
   .badge-now{
-    font:600 10.5px/1 var(--mono);letter-spacing:.06em;
-    padding:3px 5px;border-radius:3px;background:var(--brand);color:#fff;
+    font:600 10px/1 var(--mono);letter-spacing:.06em;
+    padding:3px 5px;border-radius:2px;background:var(--green);color:#fff;
   }
 
   .dl{display:grid;gap:0;margin-top:14px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
-  .dl-row{display:flex;gap:14px;padding:11px 15px;border-bottom:1px solid var(--line);font-size:14px}
+  .dl-row{display:flex;gap:14px;padding:9px 15px;border-bottom:1px solid var(--line);font-size:13.5px}
   .dl-row:last-child{border-bottom:0}
-  .dl-row .k{flex:0 0 8.5em;color:var(--ink-2);font-size:13.5px}
+  .dl-row .k{flex:0 0 8.5em;color:var(--ink-3);font-size:13px}
   .dl-row .v{flex:1;min-width:0;font-variant-numeric:tabular-nums}
-  .dl-row .v em{font-style:normal;color:var(--ink-3);font-size:12.5px;margin-left:6px}
+  .dl-row .v em{font-style:normal;color:var(--ink-3);font-size:12px;margin-left:6px}
 
   /* ---------- 表格 ---------- */
   .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:460px}
   caption{
-    caption-side:top;text-align:left;padding:11px 15px;
-    font-size:13px;font-weight:600;color:var(--ink-2);background:#fafafa;border-bottom:1px solid var(--line);
+    caption-side:top;text-align:left;padding:12px 15px;
+    font-size:13px;font-weight:700;color:var(--ink);background:#fff;border-bottom:1px solid var(--line);
   }
-  caption span{font-weight:400;color:var(--ink-3);margin-left:8px}
+  caption span{font-weight:400;color:var(--ink-3);margin-left:8px;font-size:11.5px}
   th{
-    text-align:left;font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--ink-3);
-    padding:9px 15px;background:#fafafa;border-bottom:1px solid var(--line);white-space:nowrap;
+    text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);
+    padding:8px 15px;background:#f5f1e5;border-bottom:1px solid var(--line);white-space:nowrap;
   }
-  td{padding:10px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+  td{padding:9px 15px;border-bottom:1px solid var(--line);vertical-align:top}
   tr:last-child td{border-bottom:0}
-  tbody tr:hover{background:#fafafa}
+  tbody tr:hover{background:#faf9f4}
   td.name{font-weight:600;white-space:nowrap}
-  td.name small{display:block;font-weight:400;font-size:12px;color:var(--ink-3);margin-top:1px;white-space:normal}
-  td.no{font:12px/1.6 var(--mono);color:var(--ink-3);white-space:nowrap}
-  td.time{font:12.5px/1.75 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  td.name small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:1px;white-space:normal}
+  td.no{font:11.5px/1.6 var(--mono);color:var(--ink-3);white-space:nowrap}
+  td.time{font:12px/1.75 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
   .st{
     display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
-    font-size:11.5px;line-height:1;padding:4px 6px;border-radius:4px;margin-left:6px;
+    font-size:10.5px;line-height:1;padding:4px 6px;border-radius:2px;margin-left:6px;
     vertical-align:1px;
   }
-  .st::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .st::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
   .st.on{color:var(--ok);background:var(--ok-bg)}
-  .st.off{color:var(--ink-3);background:#f3f3f3}
+  .st.off{color:var(--ink-3);background:#f2efe6}
   .st.off::before{background:var(--ink-4)}
-  .st-today{font:600 10.5px/1 var(--mono);color:#fff;background:var(--brand);padding:3px 5px;border-radius:3px;margin-left:8px}
+  .st-today{font:600 10px/1 var(--mono);color:#fff;background:var(--green);padding:3px 5px;border-radius:2px;margin-left:8px;letter-spacing:.04em}
 
   /* ---------- 流程 / 清单 ---------- */
-  .cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .cols{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
   .panel{padding:15px 17px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
-  .panel h4{margin:0 0 9px;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+  .panel h4{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
   .kv{display:flex;gap:12px;padding:6px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}
   .kv:last-child{border-bottom:0;padding-bottom:0}
-  .kv .k{flex:0 0 5.6em;color:var(--ink-2);font-size:13px}
+  .kv .k{flex:0 0 5.6em;color:var(--ink-3);font-size:12.5px}
   .kv .v{flex:1;min-width:0;font-variant-numeric:tabular-nums}
   .kv .v .mono{font-family:var(--mono);font-size:12.5px}
 
   ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:0}
   ol.steps li{
     counter-increment:s;position:relative;
-    padding:11px 0 11px 34px;border-bottom:1px solid var(--line);font-size:14px;
+    padding:11px 0 11px 34px;border-bottom:1px solid var(--line);font-size:13.5px;
   }
   ol.steps li:last-child{border-bottom:0}
   ol.steps li::before{
-    content:counter(s);position:absolute;left:0;top:13px;
-    display:grid;place-items:center;width:21px;height:21px;border-radius:50%;
-    background:var(--brand-1);color:var(--brand);font:600 11.5px/1 var(--mono);
+    content:counter(s);position:absolute;left:0;top:12px;
+    display:grid;place-items:center;width:20px;height:20px;border-radius:2px;
+    background:var(--green);color:#fff;font:600 11px/1 var(--mono);
   }
   ol.steps li b{font-weight:600}
-  ol.steps li span{color:var(--ink-2);font-size:13.5px}
+  ol.steps li span{color:var(--ink-2);font-size:13px}
 
   ul.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  ul.check li{position:relative;padding-left:20px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+  ul.check li{position:relative;padding-left:19px;font-size:13.5px;color:var(--ink-2);line-height:1.65}
   ul.check li::before{
     content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;
-    border:1.5px solid var(--brand);border-radius:1px;transform:rotate(45deg);
+    border:1.5px solid var(--green);border-radius:1px;transform:rotate(45deg);
   }
   ul.check li b{color:var(--ink);font-weight:600}
 
   .note{
-    margin-top:14px;padding:11px 14px;font-size:13px;color:var(--ink-2);
-    background:var(--warn-bg);border-radius:var(--r);border-left:3px solid #e37318;
+    margin-top:14px;padding:11px 14px;font-size:12.5px;color:var(--ink-2);
+    background:var(--warn-bg);border-radius:2px;border-left:2px solid #c98a2e;
   }
   .note b{color:var(--warn)}
 
   /* ---------- 电话 ---------- */
-  .tels{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}
+  .tels{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
   .tel{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    min-height:44px;padding:9px 13px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
-    color:var(--ink);font-size:13.5px;transition:border-color .15s,color .15s;
+    min-height:46px;padding:10px 13px;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+    color:var(--ink);font-size:13.5px;transition:border-color .15s,color .15s,background .15s;
   }
-  .tel:hover{border-color:var(--brand);color:var(--brand)}
-  .tel .num{font:12.5px/1 var(--mono);color:var(--ink-2);white-space:nowrap}
-  .tel:hover .num{color:var(--brand)}
-  .tel.urgent{border-color:#f5c2b8}
-  .tel.urgent .num{color:#c33}
+  .tel>span:first-child{min-width:0}
+  .tel:hover{border-color:var(--green-l2);background:#fcfdfa;color:var(--green)}
+  .tel .num{font:12px/1 var(--mono);color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+  .tel:hover .num{color:var(--green)}
+  .tel.urgent{box-shadow:inset 2px 0 0 var(--red)}
+  .tel.urgent .num{color:var(--red)}
 
   /* ---------- 页脚 ---------- */
   .foot{padding:clamp(24px,3.4vw,40px) 0 clamp(28px,4vw,44px);border-top:1px solid var(--line)}
-  .foot p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2);max-width:74ch}
-  .foot .src{color:var(--ink-3);font-size:12.5px}
-  .sign{font-size:11.5px;color:rgba(0,0,0,.45)}
+  .foot p{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2);max-width:74ch}
+  .foot .src{color:var(--ink-3);font-size:11.5px}
+  .sign{font-size:11px;color:rgba(27,28,23,.46)}
 
   /* ---------- 响应式 ---------- */
   @media (max-width:520px){
     .jt{
       display:flex;flex-direction:column;align-items:flex-start;gap:7px;
-      padding:13px 13px 14px;min-height:104px;position:relative;
+      padding:13px 13px 14px;min-height:102px;position:relative;
     }
-    .jt-ico{width:30px;height:30px;border-radius:8px}
+    .jt-ico{width:30px;height:30px;border-radius:2px}
     .jt-ico svg{width:16px;height:16px}
-    .jt-t{font-size:14.5px}
+    .jt-t{font-size:14px}
     .jt-d{font-size:11.5px;line-height:1.4}
     .jt-go{position:absolute;top:13px;right:12px;font-size:11px}
     .toolband{flex-direction:column;align-items:stretch;gap:12px}
@@ -335,14 +337,13 @@
   @media (max-width:768px){
     .grid.g2{grid-template-columns:1fr}
     .campus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .col{min-height:50px;padding:8px 7px 8px 10px;font-size:12.5px;align-items:flex-start;gap:4px}
-    .col .nm{padding:3px 0;line-height:1.4}
-    .col .tg{padding:5px 6px;font-size:10.5px;margin-top:2px}
+    .col{font-size:12.5px;padding:9px 10px 9px 2px;min-height:52px}
+    .col .u{font-size:10px}
     .jt{padding:12px 13px;min-height:82px;column-gap:10px}
-    .jt-ico{width:32px;height:32px;border-radius:8px}
+    .jt-ico{width:32px;height:32px;border-radius:2px}
     .jt-ico svg{width:17px;height:17px}
-    .jt-t{font-size:14.5px}
-    .jt-d{font-size:12px}
+    .jt-t{font-size:14px}
+    .jt-d{font-size:11.5px}
     .jt-go{font-size:11px}
     .top-in{height:52px}
     .brand span:last-child{display:none}
@@ -352,18 +353,15 @@
     table{min-width:520px}
     caption{white-space:normal}
   }
-  @media (min-width:769px){
-    h3{margin-top:26px}
-  }
   @media (min-width:1024px){
-    .sec{padding:clamp(34px,3vw,46px) 0}
-    .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+    .sec{padding:clamp(34px,3vw,48px) 0}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(242px,1fr))}
   }
   /* ---------- 窄屏表格：去掉电话列，让时间完整露出 ---------- */
   @media (max-width:600px){
     .tbl-wrap table{min-width:0}
     table{font-size:12px}
-    th{padding:8px 8px;font-size:10.5px;letter-spacing:.02em}
+    th{padding:8px 8px;font-size:10.5px;letter-spacing:.04em}
     td{padding:9px 8px}
     th:nth-child(4), td:nth-child(4){display:none}
     td.name{font-size:13px}
@@ -409,49 +407,49 @@
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.9 10.2h12.2a6.1 6.1 0 0 1-12.2 0Z"/><path d="M7.9 3.9v5.6M12.1 3.9v5.6"/></svg></span>
           <span class="jt-t">食堂</span>
           <span class="jt-d"><span class="live" id="foodLive">—</span></span>
-          <span class="jt-go">↗</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
         </a>
         <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-bath" target="_blank" rel="noopener">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9.2 10 3.9l5.5 5.3Z"/><path d="M7 12.6v1.6M10 12.6v2.4M13 12.6v1.6"/></svg></span>
           <span class="jt-t">浴室</span>
           <span class="jt-d">5 处 · 最晚 23:30</span>
-          <span class="jt-go">↗</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
         </a>
         <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-bus" target="_blank" rel="noopener">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="9.8" rx="2"/><path d="M3.6 9.4h12.8"/><circle cx="6.9" cy="16.1" r="1.2"/><circle cx="13.1" cy="16.1" r="1.2"/></svg></span>
           <span class="jt-t">校车班次</span>
           <span class="jt-d">7:10 起 · 末班 22:30</span>
-          <span class="jt-go">↗</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
         </a>
         <a class="jt" href="https://wtsswt.github.io/cau-quick-lookup/#g-class" target="_blank" rel="noopener">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="8.4" rx="1.4"/><path d="M10 12.4V16.4M7 16.4h6"/></svg></span>
           <span class="jt-t">自习教室</span>
           <span class="jt-d">通宵 4 间</span>
-          <span class="jt-go">↗</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4.2 3H9v4.8"/></svg></span>
         </a>
         <a class="jt" href="#calendar">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="5.4" width="12.8" height="10.6" rx="1.5"/><path d="M3.6 9h12.8M7 3.6v3M13 3.6v3"/></svg></span>
           <span class="jt-t">校历</span>
           <span class="jt-d">四段学期 · 关键日期</span>
-          <span class="jt-go">↓</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
         <a class="jt" href="#course">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.6" y="3.6" width="10.8" height="12.8" rx="1.5"/><path d="M7.6 7.8h4.8M7.6 10.6h4.8M7.6 13.4h2.8"/></svg></span>
           <span class="jt-t">选课</span>
           <span class="jt-d">指南 · 教务系统</span>
-          <span class="jt-go">↓</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
         <a class="jt" href="#medical">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M10 6.4v7.2M6.4 10h7.2"/></svg></span>
           <span class="jt-t">就医</span>
           <span class="jt-d">门诊 · 转诊 · 报销</span>
-          <span class="jt-go">↓</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
         <a class="jt" href="#phone">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 3.8H4.7c-.7 0-1.3.6-1.2 1.3.5 6.4 5.9 11.8 12.3 12.3.7.1 1.3-.5 1.3-1.2v-1.6l-3.8-1.4-1.9 1.9a13.2 13.2 0 0 1-5.2-5.2l1.9-1.9Z"/></svg></span>
           <span class="jt-t">电话</span>
           <span class="jt-d">急诊 · 保卫处 · 维修</span>
-          <span class="jt-go">↓</span>
+          <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
       </nav>
     </section>
@@ -470,12 +468,17 @@
           <span class="lnk-u">www.cau.edu.cn</span>
         </a>
         <a class="lnk" href="https://one.cau.edu.cn" target="_blank" rel="noopener" data-q="校内平台 办事大厅 统一身份认证 校历查询 正版软件">
-          <span class="lnk-t"><span class="pin">校内平台 · 办事大厅</span></span>
+          <span class="lnk-t">校内平台 · 办事大厅</span>
           <span class="lnk-d">办事、校历查询、正版软件</span>
           <span class="lnk-u">one.cau.edu.cn</span>
         </a>
+        <a class="lnk" href="https://maas.cau.edu.cn" target="_blank" rel="noopener" data-q="maas 大模型 模型服务 api 密钥 用量 费用 额度 人工智能">
+          <span class="lnk-t">MaaS 大模型平台</span>
+          <span class="lnk-d">申请 API 密钥、查用量与费用</span>
+          <span class="lnk-u">maas.cau.edu.cn</span>
+        </a>
         <a class="lnk" href="https://jwc.cau.edu.cn" target="_blank" rel="noopener" data-q="本科生院 教务 选课手册 培养方案 成绩 考试">
-          <span class="lnk-t"><span class="pin">本科生院</span></span>
+          <span class="lnk-t">本科生院</span>
           <span class="lnk-d">教务通知、选课手册、培养方案</span>
           <span class="lnk-u">jwc.cau.edu.cn</span>
         </a>
@@ -533,86 +536,66 @@
 
       <h3>学院 · 20 个</h3>
       <div class="campus-grid" id="campus-all">
-        <div class="col" data-q="农学院 nongxue cab 作物 种子 通知 公告">
-          <a class="nm" href="https://cab.cau.edu.cn">农学院</a>
-          <a class="tg" href="https://cab.cau.edu.cn/col/col48176/index.html" aria-label="农学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="园艺学院 yuanyi 果树 蔬菜 园林 通知 公告">
-          <a class="nm" href="https://yyxy.cau.edu.cn">园艺学院</a>
-          <a class="tg" href="https://yyxy.cau.edu.cn/col/col3227/index.html" aria-label="园艺学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="植物保护学院 zhibao 植保 病虫害 通知 公告">
-          <a class="nm" href="https://cpp.cau.edu.cn">植物保护学院</a>
-          <a class="tg" href="https://cpp.cau.edu.cn/col/col21981/index.html" aria-label="植物保护学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="生物学院 shengwu 生命 生物科学 通知 公告">
-          <a class="nm" href="https://cbs.cau.edu.cn">生物学院</a>
-          <a class="tg" href="https://cbs.cau.edu.cn/col/col29741/index.html" aria-label="生物学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="资源与环境学院 资环 环境 生态 zihuan 通知 公告">
-          <a class="nm" href="https://zihuan.cau.edu.cn">资源与环境学院</a>
-          <a class="tg" href="https://zihuan.cau.edu.cn/col/col49060/index.html" aria-label="资源与环境学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="动物科学技术学院 动科 畜牧 cast 通知 公告">
-          <a class="nm" href="https://cast1.cau.edu.cn">动物科学技术学院</a>
-          <a class="tg" href="https://cast1.cau.edu.cn/col/col44474/index.html" aria-label="动物科学技术学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="动物医学院 动医 兽医 通知 公告">
-          <a class="nm" href="https://cvm.cau.edu.cn">动物医学院</a>
-          <a class="tg" href="https://cvm.cau.edu.cn/col/col41935/index.html" aria-label="动物医学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="食品科学与营养工程学院 食品 营养 spxy 通知 公告">
-          <a class="nm" href="https://spxy.cau.edu.cn">食品科学与营养工程学院</a>
-          <a class="tg" href="https://spxy.cau.edu.cn/col/col51246/index.html" aria-label="食品科学与营养工程学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="工学院 工学 机械 coe 通知 公告">
-          <a class="nm" href="https://coe.cau.edu.cn">工学院</a>
-          <a class="tg" href="https://coe.cau.edu.cn/col/col47056/index.html" aria-label="工学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="信息与电气工程学院 信电 电气 计算机 ciee 通知 公告">
-          <a class="nm" href="https://ciee.cau.edu.cn">信息与电气工程学院</a>
-          <a class="tg" href="https://ciee.cau.edu.cn/col/col50390/index.html" aria-label="信息与电气工程学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="水利与智能工程学院 水院 水利 土木 water 通知 公告">
-          <a class="nm" href="https://water.cau.edu.cn">水利与智能工程学院</a>
-          <a class="tg" href="https://water.cau.edu.cn/col/col45241/index.html" aria-label="水利与智能工程学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="理学院 数学 物理 化学 力学 sci 通知 公告">
-          <a class="nm" href="https://sci.cau.edu.cn">理学院</a>
-          <a class="tg" href="https://sci.cau.edu.cn/col/col40468/index.html" aria-label="理学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="经济管理学院 经管 金融 会计 cem 通知 公告">
-          <a class="nm" href="https://cem.cau.edu.cn">经济管理学院</a>
-          <a class="tg" href="https://cem.cau.edu.cn/col/col56840/index.html" aria-label="经济管理学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="人文与发展学院 人发 法学 社会学 英语 cohd 通知 公告">
-          <a class="nm" href="https://cohd.cau.edu.cn">人文与发展学院</a>
-          <a class="tg" href="https://cohd.cau.edu.cn/col/col22198/index.html" aria-label="人文与发展学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="马克思主义学院 思政 马院 cm 通知 公告">
-          <a class="nm" href="https://cm.cau.edu.cn">马克思主义学院</a>
-          <a class="tg" href="https://cm.cau.edu.cn/col/col25483/index.html" aria-label="马克思主义学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="国际学院 中外合作 出国 icb 通知 公告">
-          <a class="nm" href="https://icb.cau.edu.cn">国际学院</a>
-          <a class="tg" href="https://icb.cau.edu.cn/col/col48444/index.html" aria-label="国际学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="土地科学与技术学院 土科 土地 遥感 clst 通知 公告">
-          <a class="nm" href="https://clst.cau.edu.cn">土地科学与技术学院</a>
-          <a class="tg" href="https://clst.cau.edu.cn/col/col31131/index.html" aria-label="土地科学与技术学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="草业科学与技术学院 草业 草坪 cgst 通知 公告">
-          <a class="nm" href="https://cgst.cau.edu.cn">草业科学与技术学院</a>
-          <a class="tg" href="https://cgst.cau.edu.cn/col/col49906/index.html" aria-label="草业科学与技术学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="未来技术学院 前沿 交叉 cft 通知 公告">
-          <a class="nm" href="https://cft.cau.edu.cn">未来技术学院</a>
-          <a class="tg" href="https://cft.cau.edu.cn/col/col49806/index.html" aria-label="未来技术学院 通知公告">通知</a>
-        </div>
-        <div class="col" data-q="体育教学部 体育 体测 校园跑 tyb1 通知 公告">
-          <a class="nm" href="https://tyb1.cau.edu.cn">体育教学部</a>
-          <a class="tg" href="https://tyb1.cau.edu.cn/col/col47855/index.html" aria-label="体育教学部 通知公告">通知</a>
-        </div>
+        <a class="col" href="https://cab.cau.edu.cn" target="_blank" rel="noopener" data-q="农学院 nongxue 作物 种子">
+          <span class="nm">农学院</span>
+        <span class="u">cab.cau.edu.cn</span></a>
+        <a class="col" href="https://yyxy.cau.edu.cn" target="_blank" rel="noopener" data-q="园艺学院 yuanyi 果树 蔬菜 园林">
+          <span class="nm">园艺学院</span>
+        <span class="u">yyxy.cau.edu.cn</span></a>
+        <a class="col" href="https://cpp.cau.edu.cn" target="_blank" rel="noopener" data-q="植物保护学院 zhibao 植保 病虫害">
+          <span class="nm">植物保护学院</span>
+        <span class="u">cpp.cau.edu.cn</span></a>
+        <a class="col" href="https://cbs.cau.edu.cn" target="_blank" rel="noopener" data-q="生物学院 shengwu 生命 生物科学">
+          <span class="nm">生物学院</span>
+        <span class="u">cbs.cau.edu.cn</span></a>
+        <a class="col" href="https://zihuan.cau.edu.cn" target="_blank" rel="noopener" data-q="资源与环境学院 资环 环境 生态">
+          <span class="nm">资源与环境学院</span>
+        <span class="u">zihuan.cau.edu.cn</span></a>
+        <a class="col" href="https://cast1.cau.edu.cn" target="_blank" rel="noopener" data-q="动物科学技术学院 动科 畜牧">
+          <span class="nm">动物科学技术学院</span>
+        <span class="u">cast1.cau.edu.cn</span></a>
+        <a class="col" href="https://cvm.cau.edu.cn" target="_blank" rel="noopener" data-q="动物医学院 动医 兽医">
+          <span class="nm">动物医学院</span>
+        <span class="u">cvm.cau.edu.cn</span></a>
+        <a class="col" href="https://spxy.cau.edu.cn" target="_blank" rel="noopener" data-q="食品科学与营养工程学院 食品 营养">
+          <span class="nm">食品科学与营养工程学院</span>
+        <span class="u">spxy.cau.edu.cn</span></a>
+        <a class="col" href="https://coe.cau.edu.cn" target="_blank" rel="noopener" data-q="工学院 工学 机械">
+          <span class="nm">工学院</span>
+        <span class="u">coe.cau.edu.cn</span></a>
+        <a class="col" href="https://ciee.cau.edu.cn" target="_blank" rel="noopener" data-q="信息与电气工程学院 信电 电气 计算机">
+          <span class="nm">信息与电气工程学院</span>
+        <span class="u">ciee.cau.edu.cn</span></a>
+        <a class="col" href="https://water.cau.edu.cn" target="_blank" rel="noopener" data-q="水利与智能工程学院 水院 水利 土木">
+          <span class="nm">水利与智能工程学院</span>
+        <span class="u">water.cau.edu.cn</span></a>
+        <a class="col" href="https://sci.cau.edu.cn" target="_blank" rel="noopener" data-q="理学院 数学 物理 化学 力学">
+          <span class="nm">理学院</span>
+        <span class="u">sci.cau.edu.cn</span></a>
+        <a class="col" href="https://cem.cau.edu.cn" target="_blank" rel="noopener" data-q="经济管理学院 经管 金融 会计">
+          <span class="nm">经济管理学院</span>
+        <span class="u">cem.cau.edu.cn</span></a>
+        <a class="col" href="https://cohd.cau.edu.cn" target="_blank" rel="noopener" data-q="人文与发展学院 人发 法学 社会学 英语">
+          <span class="nm">人文与发展学院</span>
+        <span class="u">cohd.cau.edu.cn</span></a>
+        <a class="col" href="https://cm.cau.edu.cn" target="_blank" rel="noopener" data-q="马克思主义学院 思政 马院">
+          <span class="nm">马克思主义学院</span>
+        <span class="u">cm.cau.edu.cn</span></a>
+        <a class="col" href="https://icb.cau.edu.cn" target="_blank" rel="noopener" data-q="国际学院 中外合作 出国">
+          <span class="nm">国际学院</span>
+        <span class="u">icb.cau.edu.cn</span></a>
+        <a class="col" href="https://clst.cau.edu.cn" target="_blank" rel="noopener" data-q="土地科学与技术学院 土科 土地 遥感">
+          <span class="nm">土地科学与技术学院</span>
+        <span class="u">clst.cau.edu.cn</span></a>
+        <a class="col" href="https://cgst.cau.edu.cn" target="_blank" rel="noopener" data-q="草业科学与技术学院 草业 草坪">
+          <span class="nm">草业科学与技术学院</span>
+        <span class="u">cgst.cau.edu.cn</span></a>
+        <a class="col" href="https://cft.cau.edu.cn" target="_blank" rel="noopener" data-q="未来技术学院 前沿 交叉">
+          <span class="nm">未来技术学院</span>
+        <span class="u">cft.cau.edu.cn</span></a>
+        <a class="col" href="https://tyb1.cau.edu.cn" target="_blank" rel="noopener" data-q="体育教学部 体育 体测 校园跑">
+          <span class="nm">体育教学部</span>
+        <span class="u">tyb1.cau.edu.cn</span></a>
       </div>
       <p class="search-hint" id="hint" aria-live="polite"></p>
     </section>
@@ -880,7 +863,6 @@
         <a class="tel" href="tel:01051423169"><span>就业创业办公室</span><span class="num">51423169</span></a>
         <a class="tel" href="tel:01062736234"><span>水电暖维修 · 东</span><span class="num">62736234</span></a>
         <a class="tel" href="tel:01062733375"><span>水电暖维修 · 西</span><span class="num">62733375</span></a>
-        <a class="tel" href="tel:01062737568"><span>校医院办公室 · 东</span><span class="num">62737568</span></a>
       </div>
     </section>
 
