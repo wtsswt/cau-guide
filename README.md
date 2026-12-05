@@ -12,7 +12,7 @@
 - **校历**：秋季／寒假／春季／夏季四段与关键日期，按当天日期标出当前学期并算周次
 - **选课**：选课指南（学长整理的金山文档）、教务平台、选课手册、查询服务，附五条常见坑
 - **就医**：公费医疗就医指南（金山文档）、校医院门诊与急诊时间、东西区电话、从挂号到报销五步
-- **食堂浴室班车教室**：东区 6 个、西区 8 个食堂，5 处浴室，通宵自习教室，三套班车表；每行按当前时刻显示「开放 · 至 xx:xx」或「已闭 · xx:xx 开」。分区顶部另有「打开滑轨版」按钮，跳到 [cau-quick-lookup](https://wtsswt.github.io/cau-quick-lookup/) 的 24 小时滑轨视图
+- **食堂浴室班车教室**：东区 6 个、西区 8 个食堂，5 处浴室，通宵自习教室，三套班车表；每行按当前时刻显示「开放 · 至 xx:xx」或「已闭 · xx:xx 开」。分区顶部另有「打开后勤速查」按钮，跳到 [cau-logistics-lookup](https://wtsswt.github.io/cau-logistics-lookup/) 的 24 小时滑轨视图
 - **常用电话**：急诊、保卫处、网络中心、维修等，手机端可直接点拨号
 
 ## 数据来源
@@ -39,7 +39,7 @@
 - 入口卡片：`<a class="lnk" ... data-q="关键词">`，`data-q` 决定搜索能否命中
 - 顶栏分区导航：`.secnav` 里六个页内锚点（常用入口／校历／选课／就医／生活／电话），1120px 以上才显示，窄屏只留搜索框
 - 学院行：`.col` 里一个 `.col-b` 按钮 + 一个 `.menu` 下拉；按钮 `aria-controls` 指向菜单 id，`.mi.mi-home` 是主页，其余 `.mi` 是通知栏目。菜单超出视口时脚本自动加 `.flip` 右对齐
-- 滑轨版入口：05 分区顶部按钮跳 `https://wtsswt.github.io/cau-quick-lookup/#g-food`，hash 可取 `g-food` / `g-bath` / `g-class` / `g-bus` / `g-map`
+- 后勤速查入口：05 分区顶部按钮跳 `https://wtsswt.github.io/cau-logistics-lookup/#g-food`，hash 可取 `g-food` / `g-bath` / `g-class` / `g-bus` / `g-map`
 - 05 内小节锚点：`#food` 食堂表、`#bath` 浴室表、`#class` 通宵自习教室、`#bus` 班车，与 `.sec` 一样设 `scroll-margin-top:78px` 让位吸顶栏（顶栏 60px，窄屏 54px）
 - 地址栏不留 hash：点页内链接后 `history.replaceState` 清掉 `#xxx`，刷新一律回顶部；直接访问 `#bath` 这类链接仍会跳到对应小节
 - 开放时间：`<tr data-segs="6:30-10:30,16:30-19:00">`，逗号分组、24 小时制，状态由脚本按当前时刻算出
