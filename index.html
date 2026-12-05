@@ -1099,6 +1099,37 @@
 (function(){
   "use strict";
 
+  /* ---------- 页内跳转：不把 #hash 写进地址栏，刷新一律回顶部 ---------- */
+  function navType(){
+    try{
+      var e = performance.getEntriesByType("navigation")[0];
+      return e ? e.type : "";
+    }catch(err){ return ""; }
+  }
+
+  var isReload = navType() === "reload";
+
+  if (isReload){
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash){
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(err){}
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var h = a.getAttribute("href");
+    if (!h || h === "#") return;
+    setTimeout(function(){
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(err){}
+    }, 0);
+  });
+
+  window.addEventListener("load", function(){
+    if (isReload) window.scrollTo(0, 0);
+  });
+
   /* ---------- 搜索：只筛入口卡片 ---------- */
   var q = document.getElementById("q");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q], .col[data-q]"));

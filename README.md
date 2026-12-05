@@ -40,6 +40,7 @@
 - 学院行：`.col` 里一个 `.col-b` 按钮 + 一个 `.menu` 下拉；按钮 `aria-controls` 指向菜单 id，`.mi.mi-home` 是主页，其余 `.mi` 是通知栏目。菜单超出视口时脚本自动加 `.flip` 右对齐
 - 滑轨版入口：05 分区顶部按钮跳 `https://wtsswt.github.io/cau-quick-lookup/#g-food`，hash 可取 `g-food` / `g-bath` / `g-class` / `g-bus` / `g-map`
 - 05 内小节锚点：`#food` 食堂表、`#bath` 浴室表、`#class` 通宵自习教室、`#bus` 班车，均设 `scroll-margin-top:74px` 让位吸顶栏
+- 地址栏不留 hash：点页内链接后 `history.replaceState` 清掉 `#xxx`，刷新一律回顶部；直接访问 `#bath` 这类链接仍会跳到对应小节
 - 开放时间：`<tr data-segs="6:30-10:30,16:30-19:00">`，逗号分组、24 小时制，状态由脚本按当前时刻算出
 - 校历：四个 `.term` 的 `data-start` / `data-end` 决定哪段标「当前」并推算周次
 - 班车：`<table data-bus="weekday|weekend|holiday">`，脚本按当天星期给对应表加「今天」
