@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>CAU 生存指南 · 中国农业大学常用入口与生活时间</title>
-<meta name="description" content="中国农业大学常用网站、20 个学院、2026—2027 学年校历、选课、就医报销、食堂浴室班车开放时间。">
+<meta name="description" content="中国农业大学常用网站、23 个学院与各院通知栏目、2026—2027 学年校历、选课、就医报销、食堂浴室班车开放时间。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052d9'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    /* 纸白底 + 墨绿：校园手册的配色，不用模板蓝 */
-    --green:#1c5240;
-    --green-d:#123a2d;
-    --green-l:#eef3ee;
-    --green-l2:#d8e4da;
+    /* 纸白底 + 农大绿（学校官网主色 #00873C） */
+    --green:#00873c;
+    --green-d:#00662d;
+    --green-l:#e9f5ee;
+    --green-l2:#c9e6d6;
     --ink:#1b1c17;
     --ink-2:#54554a;
     --ink-3:#8a887a;
     --ink-4:#b5b2a3;
-    --paper:#f7f4ec;
+    --paper:#f7f8f4;
     --bg-card:#ffffff;
-    --line:#e4dfd1;
-    --line-2:#d6d0c0;
-    --ok:#1c5240;
-    --ok-bg:#eaf2eb;
-    --warn:#9c5a12;
-    --warn-bg:#fbf2e2;
+    --line:#e3e7dd;
+    --line-2:#d3d9cb;
+    --ok:#00763a;
+    --ok-bg:#e6f4ec;
+    --warn:#7d5b12;
+    --warn-bg:#fdf7ea;
     --red:#a33a2c;
     --r:3px;
     --r-lg:5px;
-    --sh:0 1px 2px rgba(28,45,32,.045);
-    --sh-hover:0 8px 22px -14px rgba(20,45,32,.55);
+    --sh:0 1px 2px rgba(16,40,28,.05);
+    --sh-hover:0 8px 22px -14px rgba(12,50,30,.5);
     --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   }
@@ -51,28 +51,31 @@
 
   /* ---------- 顶栏 ---------- */
   .top{
-    position:sticky;top:0;z-index:50;
-    background:var(--green);
-    box-shadow:0 1px 0 rgba(0,0,0,.12);
+    position:sticky;top:0;z-index:60;
+    background:rgba(234,246,240,.90);
+    backdrop-filter:saturate(150%) blur(12px);
+    -webkit-backdrop-filter:saturate(150%) blur(12px);
+    border-top:3px solid var(--green);
+    border-bottom:1px solid var(--green-l2);
   }
   .top-in{display:flex;align-items:center;gap:clamp(10px,2vw,20px);height:56px}
-  .brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;letter-spacing:.01em;white-space:nowrap}
-  .brand:hover{color:#fff}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;letter-spacing:.01em;white-space:nowrap}
+  .brand:hover{color:var(--green)}
   .brand .mark{
     display:inline-grid;place-items:center;width:26px;height:26px;border-radius:2px;
-    background:#fff;color:var(--green);font:700 10.5px/1 var(--mono);letter-spacing:.04em;
+    background:var(--green);color:#fff;font:700 10.5px/1 var(--mono);letter-spacing:.04em;
   }
   .search{position:relative;flex:1;max-width:300px;margin-left:auto;display:flex;align-items:center}
-  .search svg{position:absolute;left:11px;width:15px;height:15px;stroke:rgba(255,255,255,.66);fill:none;stroke-width:1.7;pointer-events:none}
+  .search svg{position:absolute;left:11px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:1.7;pointer-events:none}
   .search input{
     width:100%;height:42px;padding:0 12px 0 33px;
-    font:inherit;font-size:13.5px;color:#fff;
-    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.26);border-radius:2px;
-    outline:none;transition:border-color .15s,background .15s;
+    font:inherit;font-size:13.5px;color:var(--ink);
+    background:#fff;border:1px solid var(--line-2);border-radius:2px;
+    outline:none;transition:border-color .15s,box-shadow .15s;
     -webkit-appearance:none;appearance:none;
   }
-  .search input::placeholder{color:rgba(255,255,255,.60)}
-  .search input:focus{border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.18)}
+  .search input::placeholder{color:var(--ink-4)}
+  .search input:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-l)}
 
   /* ---------- 首屏 ---------- */
   .hero{padding:clamp(30px,5.2vw,62px) 0 clamp(20px,2.6vw,30px)}
@@ -125,25 +128,50 @@
   .jt .live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}
   .jt .live.none::before{background:var(--ink-4)}
 
-  /* ---------- 学院目录 ---------- */
+  /* ---------- 学院目录：点院名展开主页与通知栏目 ---------- */
   .campus-grid{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));
     border-top:1px solid var(--line);
   }
-  .col{
-    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
-    min-height:54px;padding:9px 14px 9px 2px;
-    border-bottom:1px solid var(--line);
-    color:var(--ink);font-size:13.5px;line-height:1.4;
-    transition:color .15s,padding-left .15s;
+  .col{position:relative;border-bottom:1px solid var(--line)}
+  .col[hidden]{display:none}
+  .col-b{
+    display:flex;align-items:center;justify-content:flex-start;gap:6px;
+    width:100%;min-height:50px;padding:10px 12px 10px 10px;
+    background:none;border:0;color:var(--ink);
+    font:inherit;font-size:13.5px;line-height:1.4;text-align:left;
+    cursor:pointer;transition:color .15s,background .15s,box-shadow .15s;
   }
-  .col:hover{color:var(--green);padding-left:6px;box-shadow:inset 2px 0 0 var(--green)}
-  .col:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
-  .col .nm{max-width:100%;line-height:1.45}
-  .col .u{font:10.5px/1.5 var(--mono);color:var(--ink-4);transition:color .15s}
-  .col:hover .u{color:var(--green)}
-  .col:hover .nm{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .col-b .nm{min-width:0;padding-block:1px}
+  .col-b .cv{margin-top:1px}
+  .col-b:hover{color:var(--green);background:#fbfcf9}
+  .col-b:hover .cv{stroke:var(--green)}
+  .col-b:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+  .col.is-open .col-b{color:var(--green);background:var(--green-l);box-shadow:inset 2px 0 0 var(--green)}
+  .col.is-open .cv{transform:rotate(180deg);stroke:var(--green)}
+  .cv{flex:none;width:10px;height:10px;fill:none;stroke:var(--ink-4);stroke-width:1.5;
+      stroke-linecap:round;stroke-linejoin:round;transition:transform .18s,stroke .15s}
 
+  .menu{
+    position:absolute;top:calc(100% + 4px);left:0;z-index:40;
+    min-width:200px;max-width:min(80vw,320px);padding:5px;
+    background:#fff;border:1px solid var(--line-2);border-radius:var(--r);
+    box-shadow:0 14px 30px -18px rgba(10,40,25,.55),0 1px 2px rgba(0,0,0,.05);
+  }
+  .menu[hidden]{display:none}
+  .menu.flip{left:auto;right:0}
+  .mh{
+    margin:0;padding:7px 9px 4px;
+    font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--ink-4);
+  }
+  .mi{
+    display:block;padding:9px 9px;border-radius:2px;
+    color:var(--ink);font-size:13px;line-height:1.4;
+    transition:background .13s,color .13s;
+  }
+  .mi:hover,.mi:focus-visible{background:var(--green-l);color:var(--green);outline:none}
+  .mi + .mi{margin-top:1px}
+  .mi-home{font-weight:600}
 
   /* ---------- 工具带 ---------- */
   .toolband{
@@ -183,6 +211,7 @@
   }
   h3::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--green)}
   h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .hint{margin:-4px 0 12px;font-size:12px;color:var(--ink-3);line-height:1.5}
 
   /* ---------- 链接卡片 ---------- */
   .grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr))}
@@ -239,11 +268,11 @@
   caption span{font-weight:400;color:var(--ink-3);margin-left:8px;font-size:11.5px}
   th{
     text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);
-    padding:8px 15px;background:#f5f1e5;border-bottom:1px solid var(--line);white-space:nowrap;
+    padding:8px 15px;background:#eff3ea;border-bottom:1px solid var(--line);white-space:nowrap;
   }
   td{padding:9px 15px;border-bottom:1px solid var(--line);vertical-align:top}
   tr:last-child td{border-bottom:0}
-  tbody tr:hover{background:#faf9f4}
+  tbody tr:hover{background:#f9fbf8}
   td.name{font-weight:600;white-space:nowrap}
   td.name small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:1px;white-space:normal}
   td.no{font:11.5px/1.6 var(--mono);color:var(--ink-3);white-space:nowrap}
@@ -293,7 +322,7 @@
 
   .note{
     margin-top:14px;padding:11px 14px;font-size:12.5px;color:var(--ink-2);
-    background:var(--warn-bg);border-radius:2px;border-left:2px solid #c98a2e;
+    background:var(--warn-bg);border-radius:2px;border-left:2px solid #edb74c;
   }
   .note b{color:var(--warn)}
 
@@ -396,7 +425,7 @@
     <section class="hero">
       <p class="kicker">中国农业大学<span class="dot"></span>2026—2027 学年</p>
       <h1>农大生存指南</h1>
-      <p class="lead">常用网站、20 个学院、校历、选课、就医报销、食堂浴室班车时间。</p>
+      <p class="lead">常用网站、23 个学院、校历、选课、就医报销、食堂浴室班车时间。</p>
       <div class="now-line">
         <span>现在 <b id="clock">—</b></span>
         <span class="sep" aria-hidden="true"></span>
@@ -539,68 +568,252 @@
         </a>
       </div>
 
-      <h3>学院 · 20 个</h3>
+      <h3>学院 · 23 个</h3>
+      <p class="hint">点院名展开：主页 + 各院通知栏目</p>
       <div class="campus-grid" id="campus-all">
-        <a class="col" href="https://cab.cau.edu.cn" target="_blank" rel="noopener" data-q="农学院 nongxue 作物 种子">
-          <span class="nm">农学院</span>
-        <span class="u">cab.cau.edu.cn</span></a>
-        <a class="col" href="https://yyxy.cau.edu.cn" target="_blank" rel="noopener" data-q="园艺学院 yuanyi 果树 蔬菜 园林">
-          <span class="nm">园艺学院</span>
-        <span class="u">yyxy.cau.edu.cn</span></a>
-        <a class="col" href="https://cpp.cau.edu.cn" target="_blank" rel="noopener" data-q="植物保护学院 zhibao 植保 病虫害">
-          <span class="nm">植物保护学院</span>
-        <span class="u">cpp.cau.edu.cn</span></a>
-        <a class="col" href="https://cbs.cau.edu.cn" target="_blank" rel="noopener" data-q="生物学院 shengwu 生命 生物科学">
-          <span class="nm">生物学院</span>
-        <span class="u">cbs.cau.edu.cn</span></a>
-        <a class="col" href="https://zihuan.cau.edu.cn" target="_blank" rel="noopener" data-q="资源与环境学院 资环 环境 生态">
-          <span class="nm">资源与环境学院</span>
-        <span class="u">zihuan.cau.edu.cn</span></a>
-        <a class="col" href="https://cast1.cau.edu.cn" target="_blank" rel="noopener" data-q="动物科学技术学院 动科 畜牧">
-          <span class="nm">动物科学技术学院</span>
-        <span class="u">cast1.cau.edu.cn</span></a>
-        <a class="col" href="https://cvm.cau.edu.cn" target="_blank" rel="noopener" data-q="动物医学院 动医 兽医">
-          <span class="nm">动物医学院</span>
-        <span class="u">cvm.cau.edu.cn</span></a>
-        <a class="col" href="https://spxy.cau.edu.cn" target="_blank" rel="noopener" data-q="食品科学与营养工程学院 食品 营养">
-          <span class="nm">食品科学与营养工程学院</span>
-        <span class="u">spxy.cau.edu.cn</span></a>
-        <a class="col" href="https://coe.cau.edu.cn" target="_blank" rel="noopener" data-q="工学院 工学 机械">
-          <span class="nm">工学院</span>
-        <span class="u">coe.cau.edu.cn</span></a>
-        <a class="col" href="https://ciee.cau.edu.cn" target="_blank" rel="noopener" data-q="信息与电气工程学院 信电 电气 计算机">
-          <span class="nm">信息与电气工程学院</span>
-        <span class="u">ciee.cau.edu.cn</span></a>
-        <a class="col" href="https://water.cau.edu.cn" target="_blank" rel="noopener" data-q="水利与智能工程学院 水院 水利 土木">
-          <span class="nm">水利与智能工程学院</span>
-        <span class="u">water.cau.edu.cn</span></a>
-        <a class="col" href="https://sci.cau.edu.cn" target="_blank" rel="noopener" data-q="理学院 数学 物理 化学 力学">
-          <span class="nm">理学院</span>
-        <span class="u">sci.cau.edu.cn</span></a>
-        <a class="col" href="https://cem.cau.edu.cn" target="_blank" rel="noopener" data-q="经济管理学院 经管 金融 会计">
-          <span class="nm">经济管理学院</span>
-        <span class="u">cem.cau.edu.cn</span></a>
-        <a class="col" href="https://cohd.cau.edu.cn" target="_blank" rel="noopener" data-q="人文与发展学院 人发 法学 社会学 英语">
-          <span class="nm">人文与发展学院</span>
-        <span class="u">cohd.cau.edu.cn</span></a>
-        <a class="col" href="https://cm.cau.edu.cn" target="_blank" rel="noopener" data-q="马克思主义学院 思政 马院">
-          <span class="nm">马克思主义学院</span>
-        <span class="u">cm.cau.edu.cn</span></a>
-        <a class="col" href="https://icb.cau.edu.cn" target="_blank" rel="noopener" data-q="国际学院 中外合作 出国">
-          <span class="nm">国际学院</span>
-        <span class="u">icb.cau.edu.cn</span></a>
-        <a class="col" href="https://clst.cau.edu.cn" target="_blank" rel="noopener" data-q="土地科学与技术学院 土科 土地 遥感">
-          <span class="nm">土地科学与技术学院</span>
-        <span class="u">clst.cau.edu.cn</span></a>
-        <a class="col" href="https://cgst.cau.edu.cn" target="_blank" rel="noopener" data-q="草业科学与技术学院 草业 草坪">
-          <span class="nm">草业科学与技术学院</span>
-        <span class="u">cgst.cau.edu.cn</span></a>
-        <a class="col" href="https://cft.cau.edu.cn" target="_blank" rel="noopener" data-q="未来技术学院 前沿 交叉">
-          <span class="nm">未来技术学院</span>
-        <span class="u">cft.cau.edu.cn</span></a>
-        <a class="col" href="https://tyb1.cau.edu.cn" target="_blank" rel="noopener" data-q="体育教学部 体育 体测 校园跑">
-          <span class="nm">体育教学部</span>
-        <span class="u">tyb1.cau.edu.cn</span></a>
+        <div class="col" data-q="农学院 nongxue 作物 种子 农学 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cab">
+            <span class="nm">农学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cab" hidden>
+            <a class="mi mi-home" href="https://cab.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cab.cau.edu.cn/col/col48176/index.html" target="_blank" rel="noopener">学院公告</a>
+            <a class="mi" href="https://cab.cau.edu.cn/col/col48171/index.html" target="_blank" rel="noopener">网上公示</a>
+          </div>
+        </div>
+        <div class="col" data-q="园艺学院 yuanyi 果树 蔬菜 园林 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-yyxy">
+            <span class="nm">园艺学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-yyxy" hidden>
+            <a class="mi mi-home" href="https://yyxy.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://yyxy.cau.edu.cn/col/col3227/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="植物保护学院 zhibao 植保 病虫害 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cpp">
+            <span class="nm">植物保护学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cpp" hidden>
+            <a class="mi mi-home" href="https://cpp.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cpp.cau.edu.cn/col/col21981/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="生物学院 shengwu 生命 生物科学 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cbs">
+            <span class="nm">生物学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cbs" hidden>
+            <a class="mi mi-home" href="https://cbs.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cbs.cau.edu.cn/col/col8729/index.html" target="_blank" rel="noopener">学院公告</a>
+            <a class="mi" href="https://cbs.cau.edu.cn/col/col29744/index.html" target="_blank" rel="noopener">网上公示</a>
+          </div>
+        </div>
+        <div class="col" data-q="资源与环境学院 资环 环境 生态 zihuan 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-zihuan">
+            <span class="nm">资源与环境学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-zihuan" hidden>
+            <a class="mi mi-home" href="https://zihuan.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://zihuan.cau.edu.cn/col/col49176/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="动物科学技术学院 动科 畜牧 dongke 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cast1">
+            <span class="nm">动物科学技术学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cast1" hidden>
+            <a class="mi mi-home" href="https://cast1.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cast1.cau.edu.cn/col/col44474/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="动物医学院 动医 兽医 dongyi 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cvm">
+            <span class="nm">动物医学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cvm" hidden>
+            <a class="mi mi-home" href="https://cvm.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cvm.cau.edu.cn/col/col41942/index.html" target="_blank" rel="noopener">学院公告</a>
+            <a class="mi" href="https://cvm.cau.edu.cn/col/col41943/index.html" target="_blank" rel="noopener">网上公示</a>
+          </div>
+        </div>
+        <div class="col" data-q="食品科学与营养工程学院 食品 营养 shipin 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-spxy">
+            <span class="nm">食品科学与营养工程学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-spxy" hidden>
+            <a class="mi mi-home" href="https://spxy.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://spxy.cau.edu.cn/col/col51298/index.html" target="_blank" rel="noopener">学院通知</a>
+            <a class="mi" href="https://spxy.cau.edu.cn/col/col51299/index.html" target="_blank" rel="noopener">学生工作</a>
+          </div>
+        </div>
+        <div class="col" data-q="工学院 工学 机械 gongxue 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-coe">
+            <span class="nm">工学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-coe" hidden>
+            <a class="mi mi-home" href="https://coe.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://coe.cau.edu.cn/col/col28579/index.html" target="_blank" rel="noopener">党建思政</a>
+            <a class="mi" href="https://coe.cau.edu.cn/col/col28577/index.html" target="_blank" rel="noopener">本科生教学</a>
+            <a class="mi" href="https://coe.cau.edu.cn/col/col39155/index.html" target="_blank" rel="noopener">研究生教学</a>
+          </div>
+        </div>
+        <div class="col" data-q="信息与电气工程学院 信电 电气 计算机 xindian 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-ciee">
+            <span class="nm">信息与电气工程学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-ciee" hidden>
+            <a class="mi mi-home" href="https://ciee.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://ciee.cau.edu.cn/col/col50390/index.html" target="_blank" rel="noopener">学院公告</a>
+            <a class="mi" href="https://ciee.cau.edu.cn/col/col50450/index.html" target="_blank" rel="noopener">学生园地·通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="水利与智能工程学院 水院 水利 土木 shuiyuan 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-water">
+            <span class="nm">水利与智能工程学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-water" hidden>
+            <a class="mi mi-home" href="https://water.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://water.cau.edu.cn/col/col45241/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="理学院 数学 物理 化学 力学 lixue 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-sci">
+            <span class="nm">理学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-sci" hidden>
+            <a class="mi mi-home" href="https://sci.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://sci.cau.edu.cn/col/col40525/index.html" target="_blank" rel="noopener">学院通知</a>
+            <a class="mi" href="https://sci.cau.edu.cn/col/col40576/index.html" target="_blank" rel="noopener">学生党建</a>
+            <a class="mi" href="https://sci.cau.edu.cn/col/col40577/index.html" target="_blank" rel="noopener">团学工作</a>
+            <a class="mi" href="https://sci.cau.edu.cn/col/col40578/index.html" target="_blank" rel="noopener">就业工作</a>
+            <a class="mi" href="https://sci.cau.edu.cn/col/col40579/index.html" target="_blank" rel="noopener">奖勤助贷</a>
+            <a class="mi" href="https://sci.cau.edu.cn/col/col40580/index.html" target="_blank" rel="noopener">其他工作</a>
+          </div>
+        </div>
+        <div class="col" data-q="经济管理学院 经管 金融 会计 jingguan 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cem">
+            <span class="nm">经济管理学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cem" hidden>
+            <a class="mi mi-home" href="https://cem.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cem.cau.edu.cn/col/col56840/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="人文与发展学院 人发 法学 社会学 英语 renfa 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cohd">
+            <span class="nm">人文与发展学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cohd" hidden>
+            <a class="mi mi-home" href="https://cohd.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cohd.cau.edu.cn/col/col22198/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="马克思主义学院 思政 马院 mayuan 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cm">
+            <span class="nm">马克思主义学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cm" hidden>
+            <a class="mi mi-home" href="https://cm.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cm.cau.edu.cn/col/col25483/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="国际学院 中外合作 出国 guoji 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-icb">
+            <span class="nm">国际学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-icb" hidden>
+            <a class="mi mi-home" href="https://icb.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://icb.cau.edu.cn/col/col48444/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="土地科学与技术学院 土科 土地 遥感 tuke 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-clst">
+            <span class="nm">土地科学与技术学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-clst" hidden>
+            <a class="mi mi-home" href="https://clst.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://clst.cau.edu.cn/col/col31131/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="草业科学与技术学院 草业 草坪 caoye 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cgst">
+            <span class="nm">草业科学与技术学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cgst" hidden>
+            <a class="mi mi-home" href="https://cgst.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cgst.cau.edu.cn/col/col49907/index.html" target="_blank" rel="noopener">学院公告</a>
+            <a class="mi" href="https://cgst.cau.edu.cn/col/col49908/index.html" target="_blank" rel="noopener">公示专区</a>
+          </div>
+        </div>
+        <div class="col" data-q="未来技术学院 前沿 交叉 weilai 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-cft">
+            <span class="nm">未来技术学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-cft" hidden>
+            <a class="mi mi-home" href="https://cft.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://cft.cau.edu.cn/col/col49806/index.html" target="_blank" rel="noopener">通知</a>
+          </div>
+        </div>
+        <div class="col" data-q="营养与健康系 营养 健康 yingyang 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-dnh">
+            <span class="nm">营养与健康系</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-dnh" hidden>
+            <a class="mi mi-home" href="https://dnh.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://dnh.cau.edu.cn/col/col36934/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="萨里学院 萨里 中外合作 surrey sali 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-icb-surrey">
+            <span class="nm">萨里学院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-icb-surrey" hidden>
+            <a class="mi mi-home" href="https://icb.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://icb.cau.edu.cn/col/col57055/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
+        <div class="col" data-q="烟台研究院 烟台 yantai 研究院 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-yt">
+            <span class="nm">烟台研究院</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-yt" hidden>
+            <a class="mi mi-home" href="https://yt.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://yt.cau.edu.cn/col/col43337/index.html" target="_blank" rel="noopener">校内通知</a>
+          </div>
+        </div>
+        <div class="col" data-q="体育教学部 体育 体测 校园跑 tiyu 通知 公告 官网">
+          <button class="col-b" type="button" aria-expanded="false" aria-controls="cm-tyb1">
+            <span class="nm">体育教学部</span><svg class="cv" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.9 5 6.7l2.8-2.8"/></svg>
+          </button>
+          <div class="menu" id="cm-tyb1" hidden>
+            <a class="mi mi-home" href="https://tyb1.cau.edu.cn" target="_blank" rel="noopener">学院主页</a>
+            <p class="mh">通知栏目</p>
+            <a class="mi" href="https://tyb1.cau.edu.cn/col/col47855/index.html" target="_blank" rel="noopener">通知公告</a>
+          </div>
+        </div>
       </div>
       <p class="search-hint" id="hint" aria-live="polite"></p>
     </section>
@@ -892,6 +1105,7 @@
   var groups = ["grid-school","campus-all"];
 
   function filter(){
+    closeMenus();
     var v = (q.value || "").trim().toLowerCase();
     var hit = 0;
     cards.forEach(function(c){
@@ -911,6 +1125,43 @@
     hint.textContent = v ? ("筛出 " + hit + " 个入口") : "";
   }
   if (q) q.addEventListener("input", filter);
+
+  /* ---------- 学院名录：点院名展开主页与通知栏目 ---------- */
+  var cols = Array.prototype.slice.call(document.querySelectorAll("#campus-all .col"));
+
+  function closeMenus(except){
+    cols.forEach(function(c){
+      if (c === except) return;
+      c.classList.remove("is-open");
+      var b = c.querySelector(".col-b");
+      var m = c.querySelector(".menu");
+      if (b) b.setAttribute("aria-expanded", "false");
+      if (m) m.hidden = true;
+    });
+  }
+
+  cols.forEach(function(c){
+    var b = c.querySelector(".col-b");
+    var m = c.querySelector(".menu");
+    if (!b || !m) return;
+    b.addEventListener("click", function(){
+      var wasOpen = c.classList.contains("is-open");
+      closeMenus(c);
+      if (wasOpen){ closeMenus(); return; }
+      c.classList.add("is-open");
+      b.setAttribute("aria-expanded", "true");
+      m.hidden = false;
+      m.classList.remove("flip");
+      if (m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add("flip");
+    });
+  });
+
+  document.addEventListener("click", function(e){
+    if (!e.target.closest || !e.target.closest("#campus-all .col")) closeMenus();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeMenus();
+  });
 
   /* ---------- 时刻与周次 ---------- */
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
