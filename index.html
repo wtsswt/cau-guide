@@ -192,6 +192,7 @@
 
   /* ---------- 分区 ---------- */
   .sec{padding:clamp(28px,4.2vw,48px) 0;scroll-margin-top:74px}
+  #food,#bath,#class,#bus{scroll-margin-top:74px}
   .sec + .sec{border-top:1px solid var(--line)}
   .sec-head{margin-bottom:clamp(18px,2.4vw,26px)}
   h2{
@@ -432,25 +433,25 @@
         <span id="weeknote">—</span>
       </div>
       <nav class="jump" aria-label="快捷入口">
-        <a class="jt" href="#life">
+        <a class="jt" href="#food">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.9 10.2h12.2a6.1 6.1 0 0 1-12.2 0Z"/><path d="M7.9 3.9v5.6M12.1 3.9v5.6"/></svg></span>
           <span class="jt-t">食堂</span>
           <span class="jt-d"><span class="live" id="foodLive">—</span></span>
           <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
-        <a class="jt" href="#life">
+        <a class="jt" href="#bath">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 9.2 10 3.9l5.5 5.3Z"/><path d="M7 12.6v1.6M10 12.6v2.4M13 12.6v1.6"/></svg></span>
           <span class="jt-t">浴室</span>
           <span class="jt-d">5 处 · 最晚 23:30</span>
           <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
-        <a class="jt" href="#life">
+        <a class="jt" href="#bus">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="9.8" rx="2"/><path d="M3.6 9.4h12.8"/><circle cx="6.9" cy="16.1" r="1.2"/><circle cx="13.1" cy="16.1" r="1.2"/></svg></span>
           <span class="jt-t">校车班次</span>
           <span class="jt-d">7:10 起 · 末班 22:30</span>
           <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
-        <a class="jt" href="#life">
+        <a class="jt" href="#class">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="8.4" rx="1.4"/><path d="M10 12.4V16.4M7 16.4h6"/></svg></span>
           <span class="jt-t">自习教室</span>
           <span class="jt-d">通宵 4 间</span>
@@ -961,7 +962,7 @@
         <a class="tb-btn" href="https://wtsswt.github.io/cau-quick-lookup/" target="_blank" rel="noopener">打开滑轨版 <span aria-hidden="true">↗</span></a>
       </div>
 
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" id="food">
         <table data-cat="food">
           <caption>东校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
           <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
@@ -993,7 +994,7 @@
         </table>
       </div>
 
-      <div class="tbl-wrap" style="margin-top:12px">
+      <div class="tbl-wrap" id="bath" style="margin-top:12px">
         <table>
           <caption>浴室<span>后勤保障处 · 2026.8.27</span></caption>
           <thead><tr><th>浴室</th><th>位置</th><th>开放时间</th><th>电话</th></tr></thead>
@@ -1007,7 +1008,7 @@
         </table>
       </div>
 
-      <h3>通宵自习教室</h3>
+      <h3 id="class">通宵自习教室</h3>
       <div class="cols">
         <div class="panel">
           <h4>东校区</h4>
@@ -1020,7 +1021,7 @@
       </div>
       <p class="note"><b>只是楼门开关时间：</b>哪间空着要看课表或门口告示，考试周另有占用。</p>
 
-      <h3>东西校区班车</h3>
+      <h3 id="bus">东西校区班车</h3>
       <p class="sec-desc" style="margin-bottom:10px">东区在民主楼北侧上车，西区在颐园广场西侧，凭校园卡或工作证乘车。</p>
       <div class="tbl-wrap">
         <table data-bus="weekday">
