@@ -246,7 +246,7 @@
 
   /* ---------- 分区 ---------- */
   .sec{padding:clamp(30px,4.4vw,52px) 0;scroll-margin-top:78px}
-  #food,#bath,#class,#bus{scroll-margin-top:78px}
+  #food,#bath,#class,#bus,#top{scroll-margin-top:78px}
   .sec + .sec{border-top:1px solid var(--line)}
   .sec-head{margin-bottom:clamp(18px,2.4vw,26px)}
   h2{
@@ -979,9 +979,14 @@
       </div>
 
       <div class="grid">
-        <a class="lnk" href="https://www.kdocs.cn/l/coG796yWrm0y" target="_blank" rel="noopener" data-q="选课指南 2024 经验 文档 金山">
-          <span class="lnk-t"><span class="pin">选课指南 · 2024 版</span></span>
-          <span class="lnk-d">学长整理的选课经验，金山文档</span>
+        <a class="lnk" href="https://www.kdocs.cn/l/cfFk1AaW2pE1" target="_blank" rel="noopener" data-q="选课指南 2026 整理 课程评价 老师 经验 金山">
+          <span class="lnk-t">选课指南<span class="pin">（2026 整理）</span></span>
+          <span class="lnk-d">按课程编号排的课程与老师评价，含大类平台课</span>
+          <span class="lnk-u">kdocs.cn</span>
+        </a>
+        <a class="lnk" href="https://www.kdocs.cn/l/coG796yWrm0y" target="_blank" rel="noopener" data-q="选课指南 2024 经验 文档 金山 原版">
+          <span class="lnk-t">选课指南 · 2024 版</span>
+          <span class="lnk-d">原始版，学长整理的选课经验</span>
           <span class="lnk-u">kdocs.cn</span>
         </a>
         <a class="lnk" href="https://one.cau.edu.cn" target="_blank" rel="noopener" data-q="教务平台 选课 退课 成绩 培养方案">
@@ -1228,14 +1233,22 @@
     }
   }
 
+  /* ---------- 页内跳转：滚动交给脚本，地址栏不留 hash ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a) return;
     var h = a.getAttribute("href");
     if (!h || h === "#") return;
-    setTimeout(function(){
-      try{ history.replaceState(null, "", location.pathname + location.search); }catch(err){}
-    }, 0);
+    var t = document.getElementById(h.slice(1));
+    if (!t) return;
+    e.preventDefault();
+    var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+    var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off);
+    try{ window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" }); }
+    catch(err){ window.scrollTo(0, y); }
+    try{ history.replaceState(null, "", location.pathname + location.search); }catch(err2){}
   });
 
   window.addEventListener("load", function(){
