@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>CAU 生存指南 · 中国农业大学常用入口与生活时间</title>
 <meta name="description" content="中国农业大学常用网站、23 个学院与各院通知栏目、2026—2027 学年校历、选课、就医报销、食堂浴室班车与自习教室开放时间。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230052d9'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300873c'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     /* 农大绿导视：深绿主色 + 暖米纸底 + 校色金点缀 */
@@ -34,6 +34,7 @@
     --meal-2:#9A6A16;
     --meal-3:#34597F;
     --meal-4:#56477A;
+    --meal-all:#4a544c;
     --red:#b23b2b;
     --red-bg:#fceeeb;
     --r:8px;
@@ -90,7 +91,7 @@
   .search{position:relative;flex:1;max-width:300px;margin-left:auto;display:flex;align-items:center}
   .search svg{position:absolute;left:13px;width:15px;height:15px;stroke:var(--ink-3);fill:none;stroke-width:1.7;pointer-events:none}
   .search input{
-    width:100%;height:40px;padding:0 14px 0 36px;
+    width:100%;height:44px;padding:0 14px 0 36px;
     font:inherit;font-size:13.5px;color:var(--ink);
     background:#fff;border:1px solid var(--line-2);border-radius:999px;
     outline:none;transition:border-color .15s,box-shadow .15s;
@@ -190,7 +191,7 @@
     grid-template-columns:repeat(auto-fill,minmax(min(100%,212px),1fr));
   }
   .col{position:relative}
-  .col[hidden]{display:none}
+  .col[hidden]{display:none!important}
   .col-b{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     width:100%;min-height:52px;padding:12px 13px 12px 15px;
@@ -215,14 +216,14 @@
     background:#fff;border:1px solid var(--line-2);border-radius:var(--r-md);
     box-shadow:0 22px 44px -22px rgba(8,40,24,.6),0 2px 6px rgba(0,0,0,.05);
   }
-  .menu[hidden]{display:none}
+  .menu[hidden]{display:none!important}
   .menu.flip{left:auto;right:0}
   .mh{
     margin:0;padding:8px 10px 5px;
     font:600 10px/1 var(--mono);letter-spacing:.1em;color:var(--ink-3);
   }
   .mi{
-    display:block;padding:11px 10px;border-radius:8px;
+    display:block;padding:13px 10px;border-radius:8px;
     color:var(--ink);font-size:13px;line-height:1.4;
     transition:background .13s,color .13s;
   }
@@ -248,6 +249,9 @@
     transition:background .15s,transform .15s,box-shadow .15s;
   }
   .tb-btn:hover{background:var(--green-d);color:#fff;transform:translateY(-1px)}
+
+  .skip-link{position:absolute;left:12px;top:-60px;z-index:100;padding:8px 14px;background:#fff;color:var(--green-d);border:2px solid var(--green);border-radius:8px}
+  .skip-link:focus{top:8px}
 
   /* ---------- 分区 ---------- */
   .sec{padding:clamp(30px,4.4vw,52px) 0;scroll-margin-top:78px}
@@ -301,7 +305,7 @@
   .lnk-d{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
   .lnk-u{font:11px/1.5 var(--mono);color:var(--ink-3);margin-top:auto;padding-top:6px;word-break:break-all}
   .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lnk[hidden]{display:none}
+  .lnk[hidden]{display:none!important}
   h3[hidden], .grid[hidden], .campus-grid[hidden], .col[hidden]{display:none!important}
 
   .search-hint{margin:12px 0 0;font-size:12.5px;color:var(--ink-3);min-height:20px}
@@ -357,14 +361,15 @@
   td.time .segwrap{display:flex;flex-wrap:wrap;gap:2px 10px}
   td.time .sv{white-space:nowrap}
   .ml{
-    display:inline-block;font:600 9px/1 var(--sans);color:#fff;
+    display:inline-block;font:600 10px/1 var(--sans);color:#fff;
     padding:2px 3px;border-radius:2px;margin-right:3px;vertical-align:1px;letter-spacing:.04em;
   }
   .m-早{background:var(--meal-1)}
   .m-午{background:var(--meal-2)}
   .m-晚{background:var(--meal-3)}
   .m-夜{background:var(--meal-4)}
-  .m-全{background:var(--ink-4)}
+  .m-全{background:var(--meal-all)}
+  .mobile-phone{display:none}
   .st{
     display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
     font-size:10.5px;line-height:1;padding:4px 8px;border-radius:999px;margin-left:6px;
@@ -374,7 +379,6 @@
   .st.on{color:var(--ok);background:var(--ok-bg)}
   .st.off{color:var(--ink-3);background:var(--paper-2)}
   .st.off::before{background:var(--ink-4)}
-  .st-today{font:700 10px/1 var(--mono);color:#fff;background:var(--green);padding:4px 6px;border-radius:999px;margin-left:8px;letter-spacing:.04em}
 
   /* ---------- 流程 / 清单 ---------- */
   .cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
@@ -468,7 +472,7 @@
     .top-in{height:54px}
     .brand span:last-child{display:none}
     .search{max-width:none}
-    .search input{height:42px;font-size:16px}
+    .search input{height:44px;font-size:16px}
     .grid.g2{grid-template-columns:1fr}
     .col-b{font-size:13px;padding:11px 11px 11px 13px}
     .jt{padding:13px 14px;min-height:82px;column-gap:11px}
@@ -490,12 +494,13 @@
     td{padding:10px 9px}
     th:nth-child(4), td:nth-child(4){display:none}
     td.name{font-size:13px}
+    .mobile-phone{display:block;margin-top:3px;font:11px/1.4 var(--mono)}
+  .mobile-phone a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
     td:nth-child(2){font-size:11.5px;color:var(--ink-2)}
     td.time{font-size:11px;line-height:1.8;letter-spacing:-.01em}
     .st{font-size:10.5px;padding:3px 6px;margin-left:4px}
     caption{padding:11px 11px;font-size:12.5px}
-    caption span:not(.st-today){display:block;margin-left:0;margin-top:2px}
-    caption .st-today{display:inline-block;margin-left:0;vertical-align:1px}
+    caption span{display:block;margin-left:0;margin-top:2px}
     .toolband{flex-direction:column;align-items:stretch;gap:12px;padding:14px 15px}
     .tb-btn{justify-content:center}
     ol.steps li{padding:12px 14px 12px 46px}
@@ -527,6 +532,8 @@
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#links">跳到正文</a>
 
 <header class="top">
   <div class="wrap top-in">
@@ -1093,14 +1100,14 @@
       <div class="tbl-wrap" id="food">
         <table data-cat="food">
           <caption>东校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
-          <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
+          <thead><tr><th scope="col">食堂</th><th scope="col">位置</th><th scope="col">营业时段</th><th scope="col">电话</th></tr></thead>
           <tbody>
-            <tr data-segs="早:6:30-10:30,午:10:30-13:00,晚:16:30-19:00,夜:19:00-22:00"><td class="name">公寓一食堂<small>夜宵餐车供应</small></td><td>公主楼一楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—10:30</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—22:00</span></span><span class="st"></span></td><td class="no">62737374</td></tr>
-            <tr data-segs="早:6:30-9:30,午:10:45-13:25,晚:16:45-19:00,夜:18:30-21:00"><td class="name">公寓二食堂</td><td>公主楼二楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—9:30</span><span class="sv"><i class="ml m-午">午</i>10:45—13:25</span><span class="sv"><i class="ml m-晚">晚</i>16:45—19:00</span><span class="sv"><i class="ml m-夜">夜</i>18:30—21:00</span></span><span class="st"></span></td><td class="no">51423508</td></tr>
-            <tr data-segs="早:6:30-10:30,午:10:30-13:00,晚:16:30-19:00,夜:19:00-22:00"><td class="name">公寓三食堂</td><td>王子楼地下</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—10:30</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—22:00</span></span><span class="st"></span></td><td class="no">62736634</td></tr>
-            <tr data-segs="早:6:30-10:30,午:10:30-13:00,晚:16:30-19:00"><td class="name">公寓四食堂</td><td>研楼一楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—10:30</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span></span><span class="st"></span></td><td class="no">62737807</td></tr>
-            <tr data-segs="早:6:30-9:00,午:10:30-13:00,晚:16:30-19:00"><td class="name">民族风味食堂</td><td>研楼南侧</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—9:00</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span></span><span class="st"></span></td><td class="no">62736626</td></tr>
-            <tr data-segs="全:10:00-21:00"><td class="name">风味餐厅</td><td>研楼二楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-全">全日</i>10:00—21:00</span></span><span class="st"></span></td><td class="no">62736312</td></tr>
+            <tr data-segs="早:6:30-10:30,午:10:30-13:00,晚:16:30-19:00,夜:19:00-22:00"><td class="name">公寓一食堂<small>夜宵餐车供应</small><small class="mobile-phone"><a href="tel:01062737374">拨打 62737374</a></small></td><td>公主楼一楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—10:30</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—22:00</span></span><span class="st"></span></td><td class="no">62737374</td></tr>
+            <tr data-segs="早:6:30-9:30,午:10:45-13:25,晚:16:45-19:00,夜:18:30-21:00"><td class="name">公寓二食堂<small class="mobile-phone"><a href="tel:01051423508">拨打 51423508</a></small></td><td>公主楼二楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—9:30</span><span class="sv"><i class="ml m-午">午</i>10:45—13:25</span><span class="sv"><i class="ml m-晚">晚</i>16:45—19:00</span><span class="sv"><i class="ml m-夜">夜</i>18:30—21:00</span></span><span class="st"></span></td><td class="no">51423508</td></tr>
+            <tr data-segs="早:6:30-10:30,午:10:30-13:00,晚:16:30-19:00,夜:19:00-22:00"><td class="name">公寓三食堂<small class="mobile-phone"><a href="tel:01062736634">拨打 62736634</a></small></td><td>王子楼地下</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—10:30</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—22:00</span></span><span class="st"></span></td><td class="no">62736634</td></tr>
+            <tr data-segs="早:6:30-10:30,午:10:30-13:00,晚:16:30-19:00"><td class="name">公寓四食堂<small class="mobile-phone"><a href="tel:01062737807">拨打 62737807</a></small></td><td>研楼一楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—10:30</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span></span><span class="st"></span></td><td class="no">62737807</td></tr>
+            <tr data-segs="早:6:30-9:00,午:10:30-13:00,晚:16:30-19:00"><td class="name">民族风味食堂<small class="mobile-phone"><a href="tel:01062736626">拨打 62736626</a></small></td><td>研楼南侧</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—9:00</span><span class="sv"><i class="ml m-午">午</i>10:30—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span></span><span class="st"></span></td><td class="no">62736626</td></tr>
+            <tr data-segs="全:10:00-21:00"><td class="name">风味餐厅<small class="mobile-phone"><a href="tel:01062736312">拨打 62736312</a></small></td><td>研楼二楼</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-全">全日</i>10:00—21:00</span></span><span class="st"></span></td><td class="no">62736312</td></tr>
           </tbody>
         </table>
         <p class="note" style="margin:10px 16px 0"><b>早 / 午 / 晚 / 夜</b> 按原表的早餐、午餐、晚餐、夜宵四列标注；「全日」表示原表只给了一个连续时段。</p>
@@ -1109,16 +1116,16 @@
       <div class="tbl-wrap" style="margin-top:12px">
         <table data-cat="food">
           <caption>西校区食堂<span>后勤保障处 · 2026.4.7</span></caption>
-          <thead><tr><th>食堂</th><th>位置</th><th>营业时段</th><th>电话</th></tr></thead>
+          <thead><tr><th scope="col">食堂</th><th scope="col">位置</th><th scope="col">营业时段</th><th scope="col">电话</th></tr></thead>
           <tbody>
-            <tr data-segs="早:6:40-9:30,午:10:40-13:00,晚:16:40-19:00"><td class="name">颐一食堂</td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:40—9:30</span><span class="sv"><i class="ml m-午">午</i>10:40—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:40—19:00</span></span><span class="st"></span></td><td class="no">62733657</td></tr>
-            <tr data-segs="午:10:00-14:00,晚:16:30-20:30"><td class="name">颐二食堂</td><td>风味窗口</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>10:00—14:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—20:30</span></span><span class="st"></span></td><td class="no">62731996</td></tr>
-            <tr data-segs="午:10:30-14:00,晚:16:30-19:00,夜:19:00-22:30"><td class="name">颐三食堂<small>快餐部</small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>10:30—14:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—22:30</span></span><span class="st"></span></td><td class="no">62732858</td></tr>
-            <tr data-segs="午:10:30-13:30,晚:16:30-21:00"><td class="name">颐三食堂<small>中餐部</small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>10:30—13:30</span><span class="sv"><i class="ml m-晚">晚</i>16:30—21:00</span></span><span class="st"></span></td><td class="no">62732858</td></tr>
-            <tr data-segs="全:8:00-22:00"><td class="name">颐四食堂</td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-全">全日</i>8:00—22:00</span></span><span class="st"></span></td><td class="no">62898318</td></tr>
-            <tr data-segs="早:7:00-10:00,午:11:00-13:00,晚:17:00-19:00,夜:19:00-21:00"><td class="name">和园食堂<small>一层 · 夜宵餐车供应</small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>7:00—10:00</span><span class="sv"><i class="ml m-午">午</i>11:00—13:00</span><span class="sv"><i class="ml m-晚">晚</i>17:00—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—21:00</span></span><span class="st"></span></td><td class="no">62732968</td></tr>
-            <tr data-segs="午:11:00-13:30,晚:17:00-19:30"><td class="name">和园食堂<small>二层</small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>11:00—13:30</span><span class="sv"><i class="ml m-晚">晚</i>17:00—19:30</span></span><span class="st"></span></td><td class="no">62732968</td></tr>
-            <tr data-segs="早:6:30-9:30,午:10:00-14:00,晚:16:00-20:00"><td class="name">民族风味食堂</td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—9:30</span><span class="sv"><i class="ml m-午">午</i>10:00—14:00</span><span class="sv"><i class="ml m-晚">晚</i>16:00—20:00</span></span><span class="st"></span></td><td class="no">62733054</td></tr>
+            <tr data-segs="早:6:40-9:30,午:10:40-13:00,晚:16:40-19:00"><td class="name">颐一食堂<small class="mobile-phone"><a href="tel:01062733657">拨打 62733657</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:40—9:30</span><span class="sv"><i class="ml m-午">午</i>10:40—13:00</span><span class="sv"><i class="ml m-晚">晚</i>16:40—19:00</span></span><span class="st"></span></td><td class="no">62733657</td></tr>
+            <tr data-segs="午:10:00-14:00,晚:16:30-20:30"><td class="name">颐二食堂<small class="mobile-phone"><a href="tel:01062731996">拨打 62731996</a></small></td><td>风味窗口</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>10:00—14:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—20:30</span></span><span class="st"></span></td><td class="no">62731996</td></tr>
+            <tr data-segs="午:10:30-14:00,晚:16:30-19:00,夜:19:00-22:30"><td class="name">颐三食堂<small>快餐部</small><small class="mobile-phone"><a href="tel:01062732858">拨打 62732858</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>10:30—14:00</span><span class="sv"><i class="ml m-晚">晚</i>16:30—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—22:30</span></span><span class="st"></span></td><td class="no">62732858</td></tr>
+            <tr data-segs="午:10:30-13:30,晚:16:30-21:00"><td class="name">颐三食堂<small>中餐部</small><small class="mobile-phone"><a href="tel:01062732858">拨打 62732858</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>10:30—13:30</span><span class="sv"><i class="ml m-晚">晚</i>16:30—21:00</span></span><span class="st"></span></td><td class="no">62732858</td></tr>
+            <tr data-segs="全:8:00-22:00"><td class="name">颐四食堂<small class="mobile-phone"><a href="tel:01062898318">拨打 62898318</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-全">全日</i>8:00—22:00</span></span><span class="st"></span></td><td class="no">62898318</td></tr>
+            <tr data-segs="早:7:00-10:00,午:11:00-13:00,晚:17:00-19:00,夜:19:00-21:00"><td class="name">和园食堂<small>一层 · 夜宵餐车供应</small><small class="mobile-phone"><a href="tel:01062732968">拨打 62732968</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>7:00—10:00</span><span class="sv"><i class="ml m-午">午</i>11:00—13:00</span><span class="sv"><i class="ml m-晚">晚</i>17:00—19:00</span><span class="sv"><i class="ml m-夜">夜</i>19:00—21:00</span></span><span class="st"></span></td><td class="no">62732968</td></tr>
+            <tr data-segs="午:11:00-13:30,晚:17:00-19:30"><td class="name">和园食堂<small>二层</small><small class="mobile-phone"><a href="tel:01062732968">拨打 62732968</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-午">午</i>11:00—13:30</span><span class="sv"><i class="ml m-晚">晚</i>17:00—19:30</span></span><span class="st"></span></td><td class="no">62732968</td></tr>
+            <tr data-segs="早:6:30-9:30,午:10:00-14:00,晚:16:00-20:00"><td class="name">民族风味食堂<small class="mobile-phone"><a href="tel:01062733054">拨打 62733054</a></small></td><td>—</td><td class="time"><span class="segwrap"><span class="sv"><i class="ml m-早">早</i>6:30—9:30</span><span class="sv"><i class="ml m-午">午</i>10:00—14:00</span><span class="sv"><i class="ml m-晚">晚</i>16:00—20:00</span></span><span class="st"></span></td><td class="no">62733054</td></tr>
           </tbody>
         </table>
       </div>
@@ -1126,13 +1133,13 @@
       <div class="tbl-wrap" id="bath" style="margin-top:12px">
         <table>
           <caption>浴室<span>后勤保障处 · 2026.8.27</span></caption>
-          <thead><tr><th>浴室</th><th>位置</th><th>开放时间</th><th>电话</th></tr></thead>
+          <thead><tr><th scope="col">浴室</th><th scope="col">位置</th><th scope="col">开放时间</th><th scope="col">电话</th></tr></thead>
           <tbody>
-            <tr data-segs="15:30-23:30"><td class="name">东区大浴室</td><td>研楼东侧 · 一层男部、二层女部</td><td class="time">15:30—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
-            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">一号公寓浴室</td><td>公主楼 A、B 座</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
-            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">三号公寓浴室<small>一楼北侧</small></td><td>—</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
-            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">三号公寓浴室<small>一楼南侧</small></td><td>—</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
-            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">西区新浴室</td><td>原浴室女部 · 二层男部、三层女部</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62732385</td></tr>
+            <tr data-segs="15:30-23:30"><td class="name">东区大浴室<small class="mobile-phone"><a href="tel:01062737894">拨打 62737894</a></small></td><td>研楼东侧 · 一层男部、二层女部</td><td class="time">15:30—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">一号公寓浴室<small class="mobile-phone"><a href="tel:01062737894">拨打 62737894</a></small></td><td>公主楼 A、B 座</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">三号公寓浴室<small>一楼北侧</small><small class="mobile-phone"><a href="tel:01062737894">拨打 62737894</a></small></td><td>—</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">三号公寓浴室<small>一楼南侧</small><small class="mobile-phone"><a href="tel:01062737894">拨打 62737894</a></small></td><td>—</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62737894</td></tr>
+            <tr data-segs="7:00-9:00,12:00-23:30"><td class="name">西区新浴室<small class="mobile-phone"><a href="tel:01062732385">拨打 62732385</a></small></td><td>原浴室女部 · 二层男部、三层女部</td><td class="time">7:00—9:00　12:00—23:30 <span class="st"></span></td><td class="no">62732385</td></tr>
           </tbody>
         </table>
       </div>
@@ -1155,7 +1162,7 @@
       <div class="tbl-wrap">
         <table data-bus="weekday">
           <caption>工作日（周一至周五）<span>后勤保障处 · 2026.8.29</span></caption>
-          <thead><tr><th>发车时间</th><th>方向</th><th>车辆数</th></tr></thead>
+          <thead><tr><th scope="col">发车时间</th><th scope="col">方向</th><th scope="col">车辆数</th></tr></thead>
           <tbody>
             <tr><td class="time">7:10</td><td>东区 → 西区</td><td>1 辆</td></tr>
             <tr><td class="time">7:10</td><td>西区 → 东区</td><td>2 辆</td></tr>
@@ -1171,8 +1178,8 @@
 
       <div class="tbl-wrap" style="margin-top:12px">
         <table data-bus="weekend">
-          <caption>双休日<span>非调休</span></caption>
-          <thead><tr><th>发车时间</th><th>方向</th><th>车辆数</th></tr></thead>
+          <caption>双休日（调休安排请以学校通知为准）<span>后勤保障处 · 2026.8.29</span></caption>
+          <thead><tr><th scope="col">发车时间</th><th scope="col">方向</th><th scope="col">车辆数</th></tr></thead>
           <tbody>
             <tr><td class="time">7:20　11:30　13:00<br>17:00　18:20</td><td>双向（原表未标方向）</td><td>2 辆</td></tr>
             <tr><td class="time">22:00</td><td>东区 → 西区</td><td>2 辆</td></tr>
@@ -1182,15 +1189,7 @@
         </table>
       </div>
 
-      <div class="tbl-wrap" style="margin-top:12px">
-        <table data-bus="holiday">
-          <caption>国家法定节假日<span>班车大轿车工作日停运</span></caption>
-          <thead><tr><th>发车时间</th><th>方向</th><th>车辆数</th></tr></thead>
-          <tbody>
-            <tr><td class="time">8:00　11:30　13:00　17:00</td><td>双向（原表未标方向）</td><td>1 辆</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="note" style="margin-top:10px"><b>节假日与调休日：</b>请按学校当期通知自行判断适用班次，本页不作自动识别。</p>
     </section>
 
     <section class="sec" id="phone">
@@ -1271,7 +1270,7 @@
   var q = document.getElementById("q");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q], .col[data-q]"));
   var hint = document.getElementById("hint");
-  var groups = ["grid-school","campus-all"];
+  var groups = ["campus-all"];
 
   function filter(){
     closeMenus();
@@ -1282,6 +1281,12 @@
       var ok = !v || text.indexOf(v) > -1;
       c.hidden = !ok;
       if (ok) hit++;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".grid"), function(g){
+      var any = Array.prototype.some.call(g.children, function(c){ return !c.hidden; });
+      g.hidden = !any;
+      var prev = g.previousElementSibling;
+      if (prev && prev.tagName === "H3") prev.hidden = !any;
     });
     groups.forEach(function(id){
       var g = document.getElementById(id);
@@ -1334,12 +1339,19 @@
 
   /* ---------- 时刻与周次 ---------- */
   function pad(n){ return n < 10 ? "0" + n : "" + n; }
-  var now = new Date();
+  function beijingNow(){
+    var parts = new Intl.DateTimeFormat("en-GB",{
+      timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+    }).formatToParts(new Date()).reduce(function(out,p){out[p.type]=p.value;return out;},{});
+    return new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day),Number(parts.hour),Number(parts.minute),Number(parts.second)));
+  }
+  var now = beijingNow();
   var clock = document.getElementById("clock");
-  if (clock) clock.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  if (clock) clock.textContent = pad(now.getUTCHours()) + ":" + pad(now.getUTCMinutes());
 
   var terms = Array.prototype.slice.call(document.querySelectorAll("#terms .term"));
-  var y0 = now.getFullYear(), m0 = now.getMonth() + 1, d0 = now.getDate();
+  var y0 = now.getUTCFullYear(), m0 = now.getUTCMonth() + 1, d0 = now.getUTCDate();
   var cur = y0 * 10000 + m0 * 100 + d0;
   function num(s){ return parseInt(s.replace(/-/g, ""), 10); }
   var weekEl = document.getElementById("weeknote");
@@ -1356,7 +1368,7 @@
       marked = true;
       if (weekEl){
         // 教学周：从学期首周周一算起
-        var start = new Date(t.dataset.start + "T00:00:00");
+        var start = new Date(t.dataset.start + "T00:00:00Z");
         var diff = Math.floor((now - start) / 86400000);
         var wk = Math.floor(diff / 7) + 1;
         var name = t.querySelector(".t-name").firstChild.nodeValue;
@@ -1370,53 +1382,42 @@
 
   /* ---------- 开放状态 ---------- */
   function mins(t){ var p = t.split(":"); return parseInt(p[0],10) * 60 + parseInt(p[1],10); }
-  var nm = now.getHours() * 60 + now.getMinutes();
-
-  var foodOpen = 0;
-
-  Array.prototype.forEach.call(document.querySelectorAll("tr[data-segs]"), function(tr){
-    var segs = tr.dataset.segs.split(",").map(function(s){
-      /* 兼容「早:6:30-10:30」这种带餐次前缀的写法 */
-      var m = s.match(/^[^:]+:(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);
-      if (m) return [mins(m[1]), mins(m[2])];
-      var p = s.split("-"); return [mins(p[0]), mins(p[1])];
+  function updateLiveStatus(){
+    var current = beijingNow();
+    var nm = current.getUTCHours() * 60 + current.getUTCMinutes();
+    var foodOpen = 0;
+    Array.prototype.forEach.call(document.querySelectorAll("tr[data-segs]"), function(tr){
+      var segs = tr.dataset.segs.split(",").map(function(s){
+        var m = s.match(/^[^:]+:(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);
+        if (m) return [mins(m[1]), mins(m[2])];
+        var p = s.split("-"); return [mins(p[0]), mins(p[1])];
+      }).sort(function(a,b){ return a[0]-b[0]; });
+      var active = segs.filter(function(sg){ return nm >= sg[0] && nm < sg[1]; });
+      var open = active.length > 0;
+      var tbl = tr.parentNode && tr.parentNode.parentNode;
+      if (open && tbl && tbl.getAttribute("data-cat") === "food") foodOpen++;
+      var el = tr.querySelector(".st");
+      if (!el) return;
+      if (open){
+        var end = active.reduce(function(max,sg){ return Math.max(max,sg[1]); },0);
+        segs.forEach(function(sg){ if (sg[0] <= end && sg[1] > end) end = sg[1]; });
+        el.className = "st on";
+        el.textContent = "开放 · 至 " + pad(Math.floor(end/60)) + ":" + pad(end%60);
+      } else {
+        var nx = segs.filter(function(sg){ return sg[0] > nm; })[0];
+        el.className = "st off";
+        el.textContent = nx ? "已闭 · " + pad(Math.floor(nx[0]/60)) + ":" + pad(nx[0]%60) + " 开" : "今日已闭";
+      }
     });
-    var open = segs.some(function(sg){ return nm >= sg[0] && nm < sg[1]; });
-    var tbl = tr.parentNode && tr.parentNode.parentNode;
-    if (open && tbl && tbl.getAttribute("data-cat") === "food") foodOpen++;
-    var el = tr.querySelector(".st");
-    if (!el) return;
-    if (open){
-      var next = segs.filter(function(sg){ return sg[1] > nm; }).sort(function(a,b){ return a[1]-b[1]; })[0];
-      el.className = "st on";
-      el.textContent = "开放 · 至 " + (next ? pad(Math.floor(next[1]/60)) + ":" + pad(next[1]%60) : "—");
-    } else {
-      var nx = segs.filter(function(sg){ return sg[0] > nm; }).sort(function(a,b){ return a[0]-b[0]; })[0];
-      el.className = "st off";
-      el.textContent = nx ? "已闭 · " + pad(Math.floor(nx[0]/60)) + ":" + pad(nx[0]%60) + " 开" : "今日已闭";
+    var liveEl = document.getElementById("foodLive");
+    if (liveEl){
+      liveEl.classList.toggle("none", !foodOpen);
+      liveEl.textContent = foodOpen ? "现在 " + foodOpen + " 家开着" : "现在都关了";
     }
-  });
-
-  var liveEl = document.getElementById("foodLive");
-  if (liveEl){
-    if (foodOpen){
-      liveEl.textContent = "现在 " + foodOpen + " 家开着";
-    } else {
-      liveEl.classList.add("none");
-      liveEl.textContent = "现在都关了";
-    }
+    if (clock) clock.textContent = pad(current.getUTCHours()) + ":" + pad(current.getUTCMinutes());
   }
-
-  /* ---------- 班车：标出今天那张表 ---------- */
-  var wd = now.getDay();
-  var key = (wd === 0 || wd === 6) ? "weekend" : "weekday";
-  var t = document.querySelector('table[data-bus="' + key + '"]');
-  if (t){
-    var tag = document.createElement("span");
-    tag.className = "st-today";
-    tag.textContent = "今天";
-    t.querySelector("caption").appendChild(tag);
-  }
+  updateLiveStatus();
+  window.setInterval(updateLiveStatus, 60000);
 })();
 </script>
 </body>
