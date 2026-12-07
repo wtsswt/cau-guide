@@ -284,6 +284,8 @@
 
   /* ---------- 链接卡片 ---------- */
   .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr))}
+  /* 只有三张卡时铺满一行，避免右侧留空格 */
+  #course .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr))}
   .lnk{
     position:relative;display:flex;flex-direction:column;gap:4px;
     min-height:48px;padding:16px 16px 14px;
@@ -1002,11 +1004,6 @@
       </div>
 
       <div class="grid">
-        <a class="lnk" href="https://www.kdocs.cn/l/cfFk1AaW2pE1" target="_blank" rel="noopener" data-q="选课指南 2026 整理 课程评价 老师 经验 金山">
-          <span class="lnk-t">选课指南<span class="pin">（2026 整理）</span></span>
-          <span class="lnk-d">按课程编号排的课程与老师评价，含大类平台课</span>
-          <span class="lnk-u">kdocs.cn</span>
-        </a>
         <a class="lnk" href="https://one.cau.edu.cn" target="_blank" rel="noopener" data-q="教务平台 选课 退课 成绩 培养方案">
           <span class="lnk-t">教务平台 · 选课退课</span>
           <span class="lnk-d">选课、退课、成绩、培养方案</span>
