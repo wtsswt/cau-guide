@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 
 HERE = Path(__file__).resolve().parent
-LOOKUP = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "cau-logistics-lookup"
+DEFAULT_LOOKUP = HERE.parent / "cau-logistics-lookup"
 
 
 def minutes(text):
@@ -16,10 +16,10 @@ def minutes(text):
     return h * 60 + m
 
 
-def check(browser):
+def check(browser, lookup_dir):
     guide = browser.new_page(timezone_id="America/New_York")
     lookup = browser.new_page(timezone_id="America/New_York")
-    for page, folder in [(guide, HERE), (lookup, LOOKUP)]:
+    for page, folder in [(guide, HERE), (lookup, lookup_dir)]:
         page.route("https://**/*", lambda route: route.abort())
         page.goto((folder / "index.html").resolve().as_uri())
 
@@ -75,5 +75,7 @@ def check(browser):
 if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        check(browser)
-        browser.close()
+        try:
+            check(browser, Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_LOOKUP)
+        finally:
+            browser.close()

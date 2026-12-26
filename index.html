@@ -1231,115 +1231,134 @@
 </footer>
 
 <script>
-(function(){
+(function () {
   "use strict";
 
   /* ---------- 页内跳转：不把 #hash 写进地址栏，刷新一律回顶部 ---------- */
-  function navType(){
-    try{
-      var e = performance.getEntriesByType("navigation")[0];
+  function navType() {
+    try {
+      const e = performance.getEntriesByType("navigation")[0];
       return e ? e.type : "";
-    }catch(err){ return ""; }
+    } catch {
+      return "";
+    }
   }
 
-  var isReload = navType() === "reload";
+  const isReload = navType() === "reload";
 
-  if (isReload){
+  if (isReload) {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    if (location.hash){
-      try{ history.replaceState(null, "", location.pathname + location.search); }catch(err){}
+    if (location.hash) {
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch {}
     }
   }
 
   /* ---------- 页内跳转：滚动交给脚本，地址栏不留 hash ---------- */
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.addEventListener("click", function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  document.addEventListener("click", function (e) {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var h = a.getAttribute("href");
+    const h = a.getAttribute("href");
     if (!h || h === "#") return;
-    var t = document.getElementById(h.slice(1));
+    const t = document.getElementById(h.slice(1));
     if (!t) return;
-    if (q.value) { q.value=""; filter(); }
+    if (q.value) {
+      q.value = "";
+      filter();
+    }
     e.preventDefault();
-    var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
-    var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off);
-    try{ window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" }); }
-    catch(err){ window.scrollTo(0, y); }
-    try{ history.replaceState(null, "", location.pathname + location.search); }catch(err2){}
+    const off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+    const y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off);
+    try {
+      window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+    } catch {
+      window.scrollTo(0, y);
+    }
+    try {
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch {}
   });
 
-  window.addEventListener("load", function(){
-    if (isReload) window.scrollTo({top:0,left:0,behavior:"instant"});
+  window.addEventListener("load", function () {
+    if (isReload) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   });
 
   /* ---------- 搜索快捷任务与入口 ---------- */
-  var q = document.getElementById("q");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q], .col[data-q]"));
-  var hint = document.getElementById("hint");
-  var groups = ["campus-all"];
+  const q = document.getElementById("q");
+  const cards = Array.from(document.querySelectorAll(".lnk[data-q], .col[data-q]"));
+  const hint = document.getElementById("hint");
+  const searchGroups = document.querySelectorAll(".grid, #campus-all");
 
   const results = document.getElementById("matches");
-  const quick = {food:"食堂 吃饭 餐饮 夜宵",bath:"洗浴 洗澡 浴室",bus:"校车 班车 通勤",class:"教室 自习 通宵",calendar:"放假 开学 校历",course:"选课 教务",medical:"医院 报销 就医",phone:"电话 联系"};
-  function result(title,href,external){
+  const quick = {
+    food: "食堂 吃饭 餐饮 夜宵",
+    bath: "洗浴 洗澡 浴室",
+    bus: "校车 班车 通勤",
+    class: "教室 自习 通宵",
+    calendar: "放假 开学 校历",
+    course: "选课 教务",
+    medical: "医院 报销 就医",
+    phone: "电话 联系",
+  };
+  function result(title, href, external) {
     const link = document.createElement("a");
     link.textContent = title;
     link.href = href;
-    if(external){ link.target = "_blank"; link.rel = "noopener"; }
+    if (external) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
     results.append(link);
   }
-  function filter(){
+  function filter() {
     closeMenus();
-    var v = (q.value || "").trim().toLowerCase();
+    const v = (q.value || "").trim().toLowerCase();
     results.replaceChildren();
-    for(const link of document.querySelectorAll(".jt")){
+    for (const link of document.querySelectorAll(".jt")) {
       const id = link.hash.slice(1);
-      if(v && (link.textContent + " " + quick[id]).includes(v)){
-        result(link.querySelector(".jt-t").textContent,link.hash);
+      if (v && (link.textContent + " " + quick[id]).includes(v)) {
+        result(link.querySelector(".jt-t").textContent, link.hash);
       }
     }
-    var hit = results.childElementCount;
-    cards.forEach(function(c){
-      var text = (c.dataset.q + " " + c.textContent).toLowerCase();
-      var ok = !v || text.indexOf(v) > -1;
+    let hit = results.childElementCount;
+    cards.forEach(function (c) {
+      const text = (c.dataset.q + " " + c.textContent).toLowerCase();
+      const ok = !v || text.indexOf(v) > -1;
       c.hidden = !ok;
-      if (ok && v){
+      if (ok && v) {
         hit++;
-        if(c.matches("a")) result(c.querySelector(".lnk-t").textContent,c.href,true);
-        else for(const item of c.querySelectorAll(".menu a")){
-          result(c.querySelector(".nm").textContent+" · "+item.textContent,item.href,true);
-        }
+        if (c.matches("a")) result(c.querySelector(".lnk-t").textContent, c.href, true);
+        else
+          for (const item of c.querySelectorAll(".menu a")) {
+            result(c.querySelector(".nm").textContent + " · " + item.textContent, item.href, true);
+          }
       }
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".grid"), function(g){
-      var any = Array.prototype.some.call(g.children, function(c){ return !c.hidden; });
-      g.hidden = !any;
-      var prev = g.previousElementSibling;
-      if (prev && prev.tagName === "H3") prev.hidden = !any;
-    });
-    groups.forEach(function(id){
-      var g = document.getElementById(id);
-      if (!g) return;
-      var any = Array.prototype.some.call(g.children, function(c){ return !c.hidden; });
-      g.hidden = !any;
-      var prev = g.previousElementSibling;
-      if (prev && prev.tagName === "H3") prev.hidden = !any;
-    });
-    if(v && !hit) results.textContent = "没有匹配的入口";
+    for (const group of searchGroups) {
+      group.hidden = !Array.from(group.children).some(card => !card.hidden);
+      const heading = group.previousElementSibling;
+      if (heading?.tagName === "H3") heading.hidden = group.hidden;
+    }
+    if (v && !hit) results.textContent = "没有匹配的入口";
     results.hidden = !v;
-    hint.textContent = v ? ("筛出 " + hit + " 个入口") : "";
+    hint.textContent = v ? "筛出 " + hit + " 个入口" : "";
   }
   q.addEventListener("input", filter);
   q.addEventListener("focus", filter);
-  q.addEventListener("keydown",e=>{
-    if(e.key==="Enter" && !e.isComposing) results.querySelector("a")?.click();
-    if(e.key==="ArrowDown"){ e.preventDefault(); results.querySelector("a")?.focus(); }
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.isComposing) results.querySelector("a")?.click();
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      results.querySelector("a")?.focus();
+    }
   });
-  document.addEventListener("click",e=>{
-    if(e.target!==q) results.hidden=true;
+  document.addEventListener("click", (e) => {
+    if (e.target !== q) results.hidden = true;
   });
-  document.querySelectorAll(".sec[id] h2, #bus, #class").forEach(title=>{
+  document.querySelectorAll(".sec[id] h2, #bus, #class").forEach((title) => {
     const anchor = document.createElement("a");
     anchor.href = "#" + title.closest("[id]").id;
     anchor.title = "右键或长按复制本节链接";
@@ -1348,27 +1367,30 @@
   });
 
   /* ---------- 学院名录：点院名展开主页与通知栏目 ---------- */
-  var cols = Array.prototype.slice.call(document.querySelectorAll("#campus-all .col"));
+  const cols = Array.from(document.querySelectorAll("#campus-all .col"));
 
-  function closeMenus(except){
-    cols.forEach(function(c){
+  function closeMenus(except) {
+    cols.forEach(function (c) {
       if (c === except) return;
       c.classList.remove("is-open");
-      var b = c.querySelector(".col-b");
-      var m = c.querySelector(".menu");
+      const b = c.querySelector(".col-b");
+      const m = c.querySelector(".menu");
       if (b) b.setAttribute("aria-expanded", "false");
       if (m) m.hidden = true;
     });
   }
 
-  cols.forEach(function(c){
-    var b = c.querySelector(".col-b");
-    var m = c.querySelector(".menu");
+  cols.forEach(function (c) {
+    const b = c.querySelector(".col-b");
+    const m = c.querySelector(".menu");
     if (!b || !m) return;
-    b.addEventListener("click", function(){
-      var wasOpen = c.classList.contains("is-open");
+    b.addEventListener("click", function () {
+      const wasOpen = c.classList.contains("is-open");
       closeMenus(c);
-      if (wasOpen){ closeMenus(); return; }
+      if (wasOpen) {
+        closeMenus();
+        return;
+      }
       c.classList.add("is-open");
       b.setAttribute("aria-expanded", "true");
       m.hidden = false;
@@ -1384,112 +1406,147 @@
     });
   });
 
-  document.addEventListener("click", function(e){
+  document.addEventListener("click", function (e) {
     if (!e.target.closest || !e.target.closest("#campus-all .col")) closeMenus();
   });
-  document.addEventListener("keydown", function(e){
+  document.addEventListener("keydown", function (e) {
     const col = e.target.closest(".col");
-    if (e.key === "Escape"){
-      if(col) col.querySelector(".col-b").focus();
-      if(!results.hidden){ q.focus(); results.hidden=true; }
+    if (e.key === "Escape") {
+      if (col) col.querySelector(".col-b").focus();
+      if (!results.hidden) {
+        q.focus();
+        results.hidden = true;
+      }
       closeMenus();
     }
-    if(!col || !["ArrowDown","ArrowUp","Home","End"].includes(e.key)) return;
+    if (!col || !["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
     e.preventDefault();
-    if(!col.classList.contains("is-open")) col.querySelector(".col-b").click();
+    if (!col.classList.contains("is-open")) col.querySelector(".col-b").click();
     const items = [...col.querySelectorAll(".menu a")];
-    let i=items.indexOf(e.target);
-    if(e.key==="Home") i=0;
-    if(e.key==="End") i=items.length-1;
-    if(e.key==="ArrowDown") i=(i+1)%items.length;
-    if(e.key==="ArrowUp") i=i<=0 ? items.length-1 : i-1;
+    let i = items.indexOf(e.target);
+    if (e.key === "Home") i = 0;
+    if (e.key === "End") i = items.length - 1;
+    if (e.key === "ArrowDown") i = (i + 1) % items.length;
+    if (e.key === "ArrowUp") i = i <= 0 ? items.length - 1 : i - 1;
     items[i]?.focus();
   });
-  document.addEventListener("focusin",e=>{
-    if(!e.target.closest(".search")) results.hidden=true;
+  document.addEventListener("focusin", (e) => {
+    if (!e.target.closest(".search")) results.hidden = true;
     closeMenus(e.target.closest(".col"));
   });
 
   /* ---------- 时刻与周次 ---------- */
-  function pad(n){ return n < 10 ? "0" + n : "" + n; }
-  function beijingNow(){
-    var parts = new Intl.DateTimeFormat("en-GB",{
-      timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",
-      hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
-    }).formatToParts(new Date()).reduce(function(out,p){out[p.type]=p.value;return out;},{});
-    return new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day),Number(parts.hour),Number(parts.minute),Number(parts.second)));
+  function pad(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+  const beijingClock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Shanghai",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  });
+
+  // 用 UTC 读写北京时间的各分量，避免再次应用设备所在时区。
+  function beijingNow() {
+    const parts = Object.fromEntries(
+      beijingClock.formatToParts(new Date()).map(({ type, value }) => [type, Number(value)])
+    );
+    return new Date(Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second));
   }
   const clock = document.getElementById("clock");
-  let lastDay;
-  function updateCalendar(now){
-    const day=now.toISOString().slice(0,10);
-    if(lastDay===day) return;
-    lastDay=day;
-    for (const el of document.querySelectorAll("#course .sec-desc, #medical .sec-desc")) {
-      if (!el.dataset.original) el.dataset.original = el.innerHTML;
-      const old = day >= "2027-09-01";
-      if (old !== el.classList.contains("archived")) {
-        el.classList.toggle("archived",old);
-        el.innerHTML = (old ? "<strong>上学年资料，待更新。</strong> " : "") + el.dataset.original;
-      }
+  const archiveWarnings = Array.from(
+    document.querySelectorAll("#course .sec-desc, #medical .sec-desc"),
+    (section) => {
+      const label = document.createElement("strong");
+      label.textContent = "上学年资料，待更新。 ";
+      section.prepend(label);
+      return label;
     }
-    const note=document.getElementById("weeknote");
-    note.textContent=day==="2027-02-28" ? "春季学期报到日" : "当前日期暂无校历";
-    document.querySelectorAll("#terms .term").forEach(t=>{
-      const {start,end}=t.dataset;
-      const current=day>=start && day<=end;
+  );
+  let lastDay;
+  function updateCalendar(now) {
+    const day = now.toISOString().slice(0, 10);
+    if (lastDay === day) return;
+    lastDay = day;
+    for (const warning of archiveWarnings) warning.hidden = day < "2027-09-01";
+    const note = document.getElementById("weeknote");
+    note.textContent = day === "2027-02-28" ? "春季学期报到日" : "当前日期暂无校历";
+    document.querySelectorAll("#terms .term").forEach((t) => {
+      const { start, end } = t.dataset;
+      const current = day >= start && day <= end;
       t.classList.toggle("is-now", current);
       t.querySelector(".badge-now")?.remove();
-      if(!current) return;
-      const title=t.querySelector(".t-name");
-      const week=Math.floor((now-Date.parse(start+"T00:00:00Z"))/604800000)+1;
-      note.textContent=title.textContent + (t.querySelector(".t-sub").textContent.includes("教学周") ? " 第 "+week+" 周" : "");
-      const badge=document.createElement("span");
-      badge.className="badge-now";
-      badge.textContent="当前";
+      if (!current) return;
+      const title = t.querySelector(".t-name");
+      const week = Math.floor((now - Date.parse(start + "T00:00:00Z")) / 604800000) + 1;
+      note.textContent =
+        title.textContent +
+        (t.querySelector(".t-sub").textContent.includes("教学周") ? " 第 " + week + " 周" : "");
+      const badge = document.createElement("span");
+      badge.className = "badge-now";
+      badge.textContent = "当前";
       title.append(badge);
     });
   }
 
   /* ---------- 开放状态 ---------- */
-  function mins(t){ var p = t.split(":"); return parseInt(p[0],10) * 60 + parseInt(p[1],10); }
-  function updateLiveStatus(){
-    var current = beijingNow();
+  function mins(t) {
+    const p = t.split(":");
+    return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+  }
+  // 只解析一次静态时段。相邻餐次在营业状态中连续，原表保留餐次名称。
+  function openingHours(raw) {
+    const intervals = raw.split(",").map(segment => {
+      const times = segment.match(/\d{1,2}:\d{2}/g);
+      return times.map(mins);
+    }).sort((a, b) => a[0] - b[0]);
+    const merged = [];
+    for (const [start, end] of intervals) {
+      const last = merged[merged.length - 1];
+      if (last && start <= last[1]) last[1] = Math.max(last[1], end);
+      else merged.push([start, end]);
+    }
+    return merged;
+  }
+
+  const facilities = Array.from(document.querySelectorAll("tr[data-segs]"), row => ({
+    hours: openingHours(row.dataset.segs),
+    food: row.closest("table")?.dataset.cat === "food",
+    label: row.querySelector(".st"),
+  }));
+
+  function timeLabel(minutes) {
+    return pad(Math.floor(minutes / 60)) + ":" + pad(minutes % 60);
+  }
+
+  function updateLiveStatus() {
+    const current = beijingNow();
     updateCalendar(current);
-    var nm = current.getUTCHours() * 60 + current.getUTCMinutes();
-    var foodOpen = 0;
-    Array.prototype.forEach.call(document.querySelectorAll("tr[data-segs]"), function(tr){
-      var segs = tr.dataset.segs.split(",").map(function(s){
-        var m = s.match(/^[^:]+:(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);
-        if (m) return [mins(m[1]), mins(m[2])];
-        var p = s.split("-"); return [mins(p[0]), mins(p[1])];
-      }).sort(function(a,b){ return a[0]-b[0]; });
-      var active = segs.filter(function(sg){ return nm >= sg[0] && nm < sg[1]; });
-      var open = active.length > 0;
-      var tbl = tr.parentNode && tr.parentNode.parentNode;
-      if (open && tbl && tbl.getAttribute("data-cat") === "food") foodOpen++;
-      var el = tr.querySelector(".st");
-      if (!el) return;
-      if (open){
-        var end = active.reduce(function(max,sg){ return Math.max(max,sg[1]); },0);
-        segs.forEach(function(sg){ if (sg[0] <= end && sg[1] > end) end = sg[1]; });
-        el.className = "st on";
-        el.textContent = "开放 · 至 " + pad(Math.floor(end/60)) + ":" + pad(end%60);
-      } else {
-        var nx = segs.filter(function(sg){ return sg[0] > nm; })[0];
-        el.className = "st off";
-        el.textContent = nx ? "已闭 · " + pad(Math.floor(nx[0]/60)) + ":" + pad(nx[0]%60) + " 开" : "今日已闭";
-      }
-    });
-    var liveEl = document.getElementById("foodLive");
-    if (liveEl){
+    const minute = current.getUTCHours() * 60 + current.getUTCMinutes();
+    let foodOpen = 0;
+    for (const { hours, food, label } of facilities) {
+      const next = hours.find(([, end]) => minute < end);
+      const open = next && next[0] <= minute;
+      if (open && food) foodOpen++;
+      if (!label) continue;
+      label.className = open ? "st on" : "st off";
+      if (open) label.textContent = "开放 · 至 " + timeLabel(next[1]);
+      else if (next) label.textContent = "已闭 · " + timeLabel(next[0]) + " 开";
+      else label.textContent = "今日已闭";
+    }
+    const liveEl = document.getElementById("foodLive");
+    if (liveEl) {
       liveEl.classList.toggle("none", !foodOpen);
       liveEl.textContent = foodOpen ? "现在 " + foodOpen + " 家开着" : "现在都关了";
     }
     if (clock) clock.textContent = pad(current.getUTCHours()) + ":" + pad(current.getUTCMinutes());
   }
   updateLiveStatus();
-  document.addEventListener("visibilitychange",updateLiveStatus);
+  document.addEventListener("visibilitychange", updateLiveStatus);
   window.setInterval(updateLiveStatus, 15000);
 })();
 </script>
