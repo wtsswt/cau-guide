@@ -99,7 +99,7 @@
   }
   .search input::placeholder{color:var(--ink-3)}
   .search input:focus{border-color:var(--green);box-shadow:0 0 0 4px var(--green-l)}
-  .search input::-webkit-search-cancel-button{-webkit-appearance:none}
+
 
   /* ---------- 首屏 ---------- */
   .hero{padding:clamp(18px,3vw,34px) 0 clamp(22px,3vw,36px)}
@@ -531,6 +531,15 @@
     html{scroll-behavior:auto}
     *{transition:none!important}
   }
+#matches{position:absolute;right:0;top:100%;background:white;border-radius:14px;box-shadow:var(--sh-2);padding:8px;max-height:52vh;overflow:auto;width:min(90vw,340px);font-size:14px;z-index:5}
+#matches a{display:flex;align-items:center;padding:8px;min-height:44px}
+#matches a:hover,#matches a:focus-visible{background:var(--green-l)}
+.sec h2 a,#class a,#bus a{color:inherit;text-decoration:none}
+.col-b,.menu a{min-height:44px}
+.menu{overflow:auto;overscroll-behavior:contain}
+.menu.above{top:auto;bottom:calc(100% + 6px)}
+.brand{min-height:44px;min-width:44px}
+@media(max-width:700px){.mobile-phone a,.cols a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>
@@ -548,10 +557,11 @@
       <a href="#life">生活</a>
       <a href="#phone">电话</a>
     </nav>
-    <label class="search">
+    <div class="search">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 18 18"/></svg>
-      <input id="q" type="search" placeholder="搜入口：图书馆、VPN、医院…" aria-label="搜索入口" autocomplete="off">
-    </label>
+      <input id="q" type="search" placeholder="搜食堂、班车、图书馆…" aria-label="搜索入口" autocomplete="off">
+      <nav id="matches" aria-label="搜索结果" hidden></nav>
+    </div>
   </div>
 </header>
 
@@ -564,7 +574,7 @@
       <h1>农大生存指南</h1>
       <p class="lead">常用网站、23 个学院、校历、选课、就医报销、食堂浴室班车与自习教室。</p>
       <div class="now-line">
-        <span>现在 <b id="clock">—</b></span>
+        <span>北京时间 <b id="clock">—</b></span>
         <span class="sep" aria-hidden="true"></span>
         <span id="weeknote">—</span>
       </div>
@@ -585,7 +595,7 @@
         <a class="jt" href="#bus">
           <span class="jt-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.6" y="4" width="12.8" height="9.8" rx="2"/><path d="M3.6 9.4h12.8"/><circle cx="6.9" cy="16.1" r="1.2"/><circle cx="13.1" cy="16.1" r="1.2"/></svg></span>
           <span class="jt-t">校车班次</span>
-          <span class="jt-d">7:10 起 · 末班 22:30</span>
+          <span class="jt-d">工作日 7:10 · 周末 7:20 起</span>
           <span class="jt-go"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.4v7.2M2.8 6.5 6 9.7l3.2-3.2"/></svg></span>
         </a>
         <a class="jt" href="#class">
@@ -959,7 +969,7 @@
     <section class="sec" id="calendar">
       <div class="sec-head">
         <h2><span class="n">02</span>校历</h2>
-        <p class="sec-desc">节假日与调课另发通知，校历上只做标注。</p>
+        <p class="sec-desc">本科生院 · 2026—2027 学年。节假日与调课另发通知。</p>
       </div>
 
       <div class="terms" id="terms">
@@ -1000,7 +1010,7 @@
     <section class="sec" id="course">
       <div class="sec-head">
         <h2><span class="n">03</span>选课与教务</h2>
-        <p class="sec-desc">必修课由学校置入；要自己选的是英语、体育、计算机、通识、美育、四史和专业选修。</p>
+        <p class="sec-desc">2026 级选课提示 · 具体安排以本科生院当学期通知和教务平台为准。留意英语、体育、计算机、通识、美育、四史和专业选修。</p>
       </div>
 
       <div class="grid">
@@ -1083,7 +1093,7 @@
     <section class="sec" id="life">
       <div class="sec-head">
         <h2><span class="n">05</span>食堂 · 浴室 · 班车 · 教室</h2>
-        <p class="sec-desc">时间来自后勤保障处通知。表头按当前时刻标开放、已闭。</p>
+        <p class="sec-desc">后勤保障处 2026 年通知 · 餐饮 4 月 7 日，浴室与教室 8 月 27 日，班车 8 月 29 日。临时调整以最新通知为准。</p>
       </div>
 
       <div class="toolband">
@@ -1163,7 +1173,7 @@
           <tbody>
             <tr><td class="time">7:10</td><td>东区 → 西区</td><td>1 辆</td></tr>
             <tr><td class="time">7:10</td><td>西区 → 东区</td><td>2 辆</td></tr>
-            <tr><td class="time">8:20　9:20　10:20　11:20<br>12:20　13:20　14:20　15:20<br>16:20　17:40</td><td>双向（原表未标方向）</td><td>1 辆</td></tr>
+            <tr><td class="time">8:20　9:20　10:20　11:20<br>12:20　13:20　14:20　15:20<br>16:20　17:40</td><td>原表未标方向</td><td>1 辆</td></tr>
             <tr><td class="time">18:20</td><td>东区 → 西区</td><td>1 辆</td></tr>
             <tr><td class="time">18:20</td><td>西区 → 东区</td><td>2 辆</td></tr>
             <tr><td class="time">22:00</td><td>东区 → 西区</td><td>2 辆</td></tr>
@@ -1178,7 +1188,7 @@
           <caption>双休日（调休安排请以学校通知为准）<span>后勤保障处 · 2026.8.29</span></caption>
           <thead><tr><th scope="col">发车时间</th><th scope="col">方向</th><th scope="col">车辆数</th></tr></thead>
           <tbody>
-            <tr><td class="time">7:20　11:30　13:00<br>17:00　18:20</td><td>双向（原表未标方向）</td><td>2 辆</td></tr>
+            <tr><td class="time">7:20　11:30　13:00<br>17:00　18:20</td><td>原表未标方向</td><td>2 辆</td></tr>
             <tr><td class="time">22:00</td><td>东区 → 西区</td><td>2 辆</td></tr>
             <tr><td class="time">22:00</td><td>西区 → 东区</td><td>1 辆</td></tr>
             <tr><td class="time">22:30</td><td>原表未标方向</td><td>1 辆</td></tr>
@@ -1246,11 +1256,12 @@
 
   document.addEventListener("click", function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!a) return;
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var h = a.getAttribute("href");
     if (!h || h === "#") return;
     var t = document.getElementById(h.slice(1));
     if (!t) return;
+    if (q.value) { q.value=""; filter(); }
     e.preventDefault();
     var off = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
     var y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off);
@@ -1263,21 +1274,43 @@
     if (isReload) window.scrollTo({top:0,left:0,behavior:"instant"});
   });
 
-  /* ---------- 搜索：只筛入口卡片 ---------- */
+  /* ---------- 搜索快捷任务与入口 ---------- */
   var q = document.getElementById("q");
   var cards = Array.prototype.slice.call(document.querySelectorAll(".lnk[data-q], .col[data-q]"));
   var hint = document.getElementById("hint");
   var groups = ["campus-all"];
 
+  const results = document.getElementById("matches");
+  const quick = {food:"食堂 吃饭 餐饮 夜宵",bath:"洗浴 洗澡 浴室",bus:"校车 班车 通勤",class:"教室 自习 通宵",calendar:"放假 开学 校历",course:"选课 教务",medical:"医院 报销 就医",phone:"电话 联系"};
+  function result(title,href,external){
+    const link = document.createElement("a");
+    link.textContent = title;
+    link.href = href;
+    if(external){ link.target = "_blank"; link.rel = "noopener"; }
+    results.append(link);
+  }
   function filter(){
     closeMenus();
     var v = (q.value || "").trim().toLowerCase();
-    var hit = 0;
+    results.replaceChildren();
+    for(const link of document.querySelectorAll(".jt")){
+      const id = link.hash.slice(1);
+      if(v && (link.textContent + " " + quick[id]).includes(v)){
+        result(link.querySelector(".jt-t").textContent,link.hash);
+      }
+    }
+    var hit = results.childElementCount;
     cards.forEach(function(c){
       var text = (c.dataset.q + " " + c.textContent).toLowerCase();
       var ok = !v || text.indexOf(v) > -1;
       c.hidden = !ok;
-      if (ok) hit++;
+      if (ok && v){
+        hit++;
+        if(c.matches("a")) result(c.querySelector(".lnk-t").textContent,c.href,true);
+        else for(const item of c.querySelectorAll(".menu a")){
+          result(c.querySelector(".nm").textContent+" · "+item.textContent,item.href,true);
+        }
+      }
     });
     Array.prototype.forEach.call(document.querySelectorAll(".grid"), function(g){
       var any = Array.prototype.some.call(g.children, function(c){ return !c.hidden; });
@@ -1293,9 +1326,26 @@
       var prev = g.previousElementSibling;
       if (prev && prev.tagName === "H3") prev.hidden = !any;
     });
+    if(v && !hit) results.textContent = "没有匹配的入口";
+    results.hidden = !v;
     hint.textContent = v ? ("筛出 " + hit + " 个入口") : "";
   }
-  if (q) q.addEventListener("input", filter);
+  q.addEventListener("input", filter);
+  q.addEventListener("focus", filter);
+  q.addEventListener("keydown",e=>{
+    if(e.key==="Enter" && !e.isComposing) results.querySelector("a")?.click();
+    if(e.key==="ArrowDown"){ e.preventDefault(); results.querySelector("a")?.focus(); }
+  });
+  document.addEventListener("click",e=>{
+    if(e.target!==q) results.hidden=true;
+  });
+  document.querySelectorAll(".sec[id] h2, #bus, #class").forEach(title=>{
+    const anchor = document.createElement("a");
+    anchor.href = "#" + title.closest("[id]").id;
+    anchor.title = "右键或长按复制本节链接";
+    anchor.append(...title.childNodes);
+    title.append(anchor);
+  });
 
   /* ---------- 学院名录：点院名展开主页与通知栏目 ---------- */
   var cols = Array.prototype.slice.call(document.querySelectorAll("#campus-all .col"));
@@ -1322,7 +1372,14 @@
       c.classList.add("is-open");
       b.setAttribute("aria-expanded", "true");
       m.hidden = false;
-      m.classList.remove("flip");
+      m.classList.remove("flip", "above");
+      m.style.maxHeight = "";
+      const rect = b.getBoundingClientRect();
+      const below = innerHeight - rect.bottom - 16;
+      const above = rect.top - document.querySelector(".top").offsetHeight - 16;
+      const up = m.offsetHeight > below && above > below;
+      m.classList.toggle("above", up);
+      m.style.maxHeight = Math.max(100, up ? above : below) + "px";
       if (m.getBoundingClientRect().right > document.documentElement.clientWidth - 8) m.classList.add("flip");
     });
   });
@@ -1331,7 +1388,26 @@
     if (!e.target.closest || !e.target.closest("#campus-all .col")) closeMenus();
   });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") closeMenus();
+    const col = e.target.closest(".col");
+    if (e.key === "Escape"){
+      if(col) col.querySelector(".col-b").focus();
+      if(!results.hidden){ q.focus(); results.hidden=true; }
+      closeMenus();
+    }
+    if(!col || !["ArrowDown","ArrowUp","Home","End"].includes(e.key)) return;
+    e.preventDefault();
+    if(!col.classList.contains("is-open")) col.querySelector(".col-b").click();
+    const items = [...col.querySelectorAll(".menu a")];
+    let i=items.indexOf(e.target);
+    if(e.key==="Home") i=0;
+    if(e.key==="End") i=items.length-1;
+    if(e.key==="ArrowDown") i=(i+1)%items.length;
+    if(e.key==="ArrowUp") i=i<=0 ? items.length-1 : i-1;
+    items[i]?.focus();
+  });
+  document.addEventListener("focusin",e=>{
+    if(!e.target.closest(".search")) results.hidden=true;
+    closeMenus(e.target.closest(".col"));
   });
 
   /* ---------- 时刻与周次 ---------- */
@@ -1343,44 +1419,35 @@
     }).formatToParts(new Date()).reduce(function(out,p){out[p.type]=p.value;return out;},{});
     return new Date(Date.UTC(Number(parts.year),Number(parts.month)-1,Number(parts.day),Number(parts.hour),Number(parts.minute),Number(parts.second)));
   }
-  var now = beijingNow();
-  var clock = document.getElementById("clock");
-  if (clock) clock.textContent = pad(now.getUTCHours()) + ":" + pad(now.getUTCMinutes());
-
-  var terms = Array.prototype.slice.call(document.querySelectorAll("#terms .term"));
-  var y0 = now.getUTCFullYear(), m0 = now.getUTCMonth() + 1, d0 = now.getUTCDate();
-  var cur = y0 * 10000 + m0 * 100 + d0;
-  function num(s){ return parseInt(s.replace(/-/g, ""), 10); }
-  var weekEl = document.getElementById("weeknote");
-  var marked = false;
-
-  terms.forEach(function(t){
-    var s = num(t.dataset.start), e = num(t.dataset.end);
-    if (cur >= s && cur <= e){
-      var badge = document.createElement("span");
-      badge.className = "badge-now";
-      badge.textContent = "当前";
-      t.querySelector(".t-name").appendChild(badge);
-      t.classList.add("is-now");
-      marked = true;
-      if (weekEl){
-        // 教学周：从学期首周周一算起
-        var start = new Date(t.dataset.start + "T00:00:00Z");
-        var diff = Math.floor((now - start) / 86400000);
-        var wk = Math.floor(diff / 7) + 1;
-        var name = t.querySelector(".t-name").firstChild.nodeValue;
-        weekEl.textContent = wk > 0 && wk <= 20
-          ? name + " 第 " + wk + " 周"
-          : name + " 第 " + diff + " 天";
-      }
-    }
-  });
-  if (!marked && weekEl) weekEl.textContent = "假期中";
+  const clock = document.getElementById("clock");
+  let lastDay;
+  function updateCalendar(now){
+    const day=now.toISOString().slice(0,10);
+    if(lastDay===day) return;
+    lastDay=day;
+    const note=document.getElementById("weeknote");
+    note.textContent=day==="2027-02-28" ? "春季学期报到日" : "当前日期暂无校历";
+    document.querySelectorAll("#terms .term").forEach(t=>{
+      const {start,end}=t.dataset;
+      const current=day>=start && day<=end;
+      t.classList.toggle("is-now", current);
+      t.querySelector(".badge-now")?.remove();
+      if(!current) return;
+      const title=t.querySelector(".t-name");
+      const week=Math.floor((now-Date.parse(start+"T00:00:00Z"))/604800000)+1;
+      note.textContent=title.textContent + (t.querySelector(".t-sub").textContent.includes("教学周") ? " 第 "+week+" 周" : "");
+      const badge=document.createElement("span");
+      badge.className="badge-now";
+      badge.textContent="当前";
+      title.append(badge);
+    });
+  }
 
   /* ---------- 开放状态 ---------- */
   function mins(t){ var p = t.split(":"); return parseInt(p[0],10) * 60 + parseInt(p[1],10); }
   function updateLiveStatus(){
     var current = beijingNow();
+    updateCalendar(current);
     var nm = current.getUTCHours() * 60 + current.getUTCMinutes();
     var foodOpen = 0;
     Array.prototype.forEach.call(document.querySelectorAll("tr[data-segs]"), function(tr){
@@ -1414,7 +1481,8 @@
     if (clock) clock.textContent = pad(current.getUTCHours()) + ":" + pad(current.getUTCMinutes());
   }
   updateLiveStatus();
-  window.setInterval(updateLiveStatus, 60000);
+  document.addEventListener("visibilitychange",updateLiveStatus);
+  window.setInterval(updateLiveStatus, 15000);
 })();
 </script>
 </body>
