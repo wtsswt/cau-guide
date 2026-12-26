@@ -1010,7 +1010,7 @@
     <section class="sec" id="course">
       <div class="sec-head">
         <h2><span class="n">03</span>选课与教务</h2>
-        <p class="sec-desc">2026 级选课提示 · 具体安排以本科生院当学期通知和教务平台为准。留意英语、体育、计算机、通识、美育、四史和专业选修。</p>
+        <p class="sec-desc">2026 级 · 2026—2027 学年。批次和起止时间请查<a href="https://jwc.cau.edu.cn/" target="_blank" rel="noopener">本科生院当学期通知</a>和教务平台。留意英语、体育、计算机、通识、美育、四史和专业选修。</p>
       </div>
 
       <div class="grid">
@@ -1044,7 +1044,7 @@
     <section class="sec" id="medical">
       <div class="sec-head">
         <h2><span class="n">04</span>就医与报销</h2>
-        <p class="sec-desc">先在校医院看，需要转诊时由医生开单。自己直接去三甲，回来报不了。</p>
+        <p class="sec-desc">2026—2027 学年办事参考。报销日期、转诊要求及例外情况请查<a href="https://ehospital.cau.edu.cn/" target="_blank" rel="noopener">校医院当月通知</a>。</p>
       </div>
 
       <div class="grid g2">
@@ -1084,7 +1084,7 @@
         <li><b>需要转诊时让医生开转诊单</b><span> —— 到挂号室盖转诊章，30 天内有效。</span></li>
         <li><b>到合同医院就诊</b><span> —— 一般是北医三院；传染、精神、肿瘤转专科医院。</span></li>
         <li><b>留好发票、明细、处方、转诊单</b><span> —— 缺一样都报不了；急诊另加急诊病历。</span></li>
-        <li><b>每月一次统一报销</b><span> —— 26 日左右在「医疗卫生」发通知，按时间地点交材料。</span></li>
+        <li><b>每月一次统一报销</b><span> —— 按当月通知的时间、地点和材料清单办理。</span></li>
       </ol>
 
       <p class="note"><b>两个易错点：</b>新生要等体检合格、注册学籍、建档后才开通公费医疗，这之前全自费；门诊票据当年有效。危重直接打 120，凭急诊材料也能报。</p>
@@ -1425,6 +1425,14 @@
     const day=now.toISOString().slice(0,10);
     if(lastDay===day) return;
     lastDay=day;
+    for (const el of document.querySelectorAll("#course .sec-desc, #medical .sec-desc")) {
+      if (!el.dataset.original) el.dataset.original = el.innerHTML;
+      const old = day >= "2027-09-01";
+      if (old !== el.classList.contains("archived")) {
+        el.classList.toggle("archived",old);
+        el.innerHTML = (old ? "<strong>上学年资料，待更新。</strong> " : "") + el.dataset.original;
+      }
+    }
     const note=document.getElementById("weeknote");
     note.textContent=day==="2027-02-28" ? "春季学期报到日" : "当前日期暂无校历";
     document.querySelectorAll("#terms .term").forEach(t=>{

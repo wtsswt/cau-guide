@@ -62,3 +62,5 @@ python3 -m http.server 8000
 ## 时段核对
 
 两页独立运行。维护时在装有 Python 3.10+、Playwright 和 Chromium 的环境中运行 `python3 check_schedule.py`，默认与相邻的 `cau-logistics-lookup` 比较，也可传入其目录路径。核对地点、电话、原始时段和交界分钟前后的开放状态。
+
+选课和报销信息按 2026—2027 学年标记。自北京时间 2027 年 9 月 1 日起提示资料待更新。请按本科生院和校医院当期通知办理。
